@@ -3178,7 +3178,7 @@ function dataSheet(){
 }
 
 /* ---------- sincronización con Google Sheets ---------- */
-const DEFAULT_SYNC = "";   // URL /exec del Apps Script (se llena al publicar)
+const DEFAULT_SYNC = "https://script.google.com/macros/s/AKfycbzcaMJPMi1iOhlI0sqbnCJJkjHY86IlQ2L4AUI3b_eZNoPf16xHBQpycfRoyrN6Nmwn/exec";   // URL /exec del Apps Script (se llena al publicar)
 const SY = {busy:false, last:null, err:"", t:null};
 function syncCfg(){ S.sync = S.sync || {}; return S.sync; }
 function syncUrl(){ return (syncCfg().url || DEFAULT_SYNC || "").trim(); }

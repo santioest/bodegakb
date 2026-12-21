@@ -241,6 +241,9 @@ footer{color:#9a9fa6;font-size:12px;text-align:center;padding:4px 24px 34px;max-
 .code{align-self:flex-start;display:inline-flex;align-items:stretch;border-radius:8px;overflow:hidden;font:700 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.5px;box-shadow:inset 0 0 0 1px #10233f1a;white-space:nowrap;flex:none}
 .code span{padding:5px 7px;background:#fff;color:var(--navy)}
 .code span.b{background:var(--navy);color:#fff}
+.code span.u{background:#2f7d4f;color:#fff}
+.code span.u.pend{background:#c9ced6;color:#4a5562}
+.code span.r{background:#f3f1ec;color:#9a9fa6}
 .code span.c{background:var(--cfg,#5b6876);color:#fff}
 .code.lg{font-size:14.5px;margin-top:8px;border-radius:9px}.code.lg span{padding:6px 9px}
 .code.xl{font-size:17px;border-radius:9px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.code.xl span{padding:5px 9px}
@@ -326,7 +329,7 @@ footer{color:#9a9fa6;font-size:12px;text-align:center;padding:4px 24px 34px;max-
         <div class="qrctl">
           <div><label class="f" for="qrBase">Dirección web del catálogo</label><input class="f-in" id="qrBase" type="url" inputmode="url" placeholder="https://…/Catalogo_Bodega_KB.html"></div>
           <div><label class="f" for="qrCat">Categoría</label><select class="f-in" id="qrCat"></select></div>
-          <div><label class="f" for="qrRef">Referencia / estante</label><select class="f-in" id="qrRef"></select></div>
+          <div><label class="f" for="qrRef">Ubicación</label><select class="f-in" id="qrRef"></select></div>
           <div><label class="f" for="qrSize">Tamaño</label><select class="f-in" id="qrSize"><option value="md">Mediana</option><option value="sm">Chica</option></select></div>
         </div>
         <div class="small" id="qrAuto" style="margin-top:8px"></div>
@@ -2698,7 +2701,10 @@ function nextCode(c){
   return "1-"+cc+"-"+String(mx+1).padStart(3,"0");
 }
 const CATNUM = {"Juegos didácticos":"01","Pensamiento matemático":"02","Lenguajes":"03","Inglés":"04","Geografía":"05","Material de manualidades":"06","Artes":"07","Artículos de papelería":"08","Teatro":"09","Fechas cívicas":"10","Eventos":"11","Por revisar":"99"};
-function codeHtml(x,cls){ const [b,c,n]=x.k.split("-"); return `<span class="code${cls?" "+cls:""}" title="Bodega ${b} · categoría ${c} · material ${n}"><span class="b">${b}</span><span class="c">${c}</span><span>${n}</span></span>`; }
+function codeParts(x){ const [b,c,n]=x.k.split("-"); return {b, u:locOf(x)||"00", c, n, r:"00"}; }
+function fullCode(x){ const p=codeParts(x); return [p.b,p.u,p.c,p.n,p.r].join("-"); }
+const alnum = s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");
+function codeHtml(x,cls){ const p=codeParts(x); return `<span class="code${cls?" "+cls:""}" title="Bodega ${p.b} · ubicación ${p.u==="00"?"pendiente":p.u} · categoría ${p.c} · material ${p.n} · reservado ${p.r}"><span class="b">${p.b}</span><span class="u${p.u==="00"?" pend":""}">${p.u}</span><span class="c">${p.c}</span><span>${p.n}</span><span class="r">${p.r}</span></span>`; }
 const digits = s=>String(s).replace(/\D/g,"");
 const CONDS = ["En buen estado","Incompleto","Muy usado"];
 
@@ -2790,11 +2796,11 @@ function drawGrid(){
     if(iv==="ok"&&!locOf(x)) return false;
     if(iv==="no"&&locOf(x)) return false;
     if(!q.length) return true;
-    if(q.length===1 && /^[\d-]+$/.test(q[0])){ const dq=digits(q[0]), dk=digits(x.k); return dk.startsWith(dq) || (dq.length<=3 && dk.endsWith(dq.padStart(3,"0"))); }
+    if(q.length===1 && /\d/.test(q[0]) && /^[a-z]{0,2}[\d-]+[a-z0-9-]*$/i.test(q[0]) && q[0].length>=3){ const aq=alnum(q[0]), fc=alnum(fullCode(x)); if(fc.startsWith(aq) || fc.includes(aq)) return true; if(/^\d{1,3}$/.test(aq)) return x.k.endsWith("-"+aq.padStart(3,"0")); }
     const hay = norm([x.d,x.g,x.u,x.c,x.s,x.q,x.k,locOf(x),...notesOf(x.id).map(n=>n.texto)].join(" "));
-    return q.every(w=>hay.includes(w));
+    return q.every(w=>hay.includes(w)||alnum(fullCode(x)).includes(alnum(w)));
   });
-  if(q.length===1 && /^[\d-]+$/.test(q[0])){ const dq=digits(q[0]); arr.sort((a,b)=>(digits(b.k)===dq)-(digits(a.k)===dq)); }
+  if(q.length===1 && /\d/.test(q[0])){ const aq=alnum(q[0]); arr.sort((a,b)=>(alnum(fullCode(b))===aq)-(alnum(fullCode(a))===aq)); }
   drawHome(q.length);
   $("#count").textContent = (selCat==="Todas"&&!q.length&&avail==="all"&&!$("#invSel").value?"Todos los materiales · ":"")+arr.length+(arr.length===1?" material":" materiales");
   $("#catNote").textContent = selCat==="Por revisar" ? "Estos registros aún no tienen categoría definitiva." : "";
@@ -2806,7 +2812,7 @@ function drawHome(hasQ){
   const counts={}; DATA.forEach(x=>counts[x.c]=(counts[x.c]||0)+1);
   $("#home").innerHTML = showHome ? `<div class="sectitle"><h2>Explora por categoría</h2><span>Toca una categoría para ver sus materiales</span></div>
     <div class="tiles">${CATS.filter(c=>counts[c[0]]).map(([n,i,bg,fg])=>`<button class="tile" data-c="${esc(n)}" style="--cbg:${bg};--cfg:${fg}"><span class="ti">${i}</span><span class="tc">${CATNUM[n]}</span><b>${esc(n)}</b><em>${counts[n]} ${counts[n]===1?"material":"materiales"}</em></button>`).join("")}</div>
-    <div class="legend"><span>¿Cómo leer el código?</span>${codeHtml({k:"1-06-012"},"")}<span><b>1</b> = Bodega de Primaria</span><span><b>06</b> = número de la categoría (ver mosaicos)</span><span><b>012</b> = número del material dentro de su categoría</span></div>` : "";
+    <div class="legend"><span>¿Cómo leer el código?</span>${codeHtml({k:"1-06-012",loc:"A2"},"")}<span><b>1</b> = bodega de Primaria</span><span><b>A2</b> = estante y repisa (00 si falta ubicarlo)</span><span><b>06</b> = categoría (ver mosaicos)</span><span><b>012</b> = número del material</span><span><b>00</b> = libre para datos futuros</span></div>` : "";
   if(selCat!=="Todas"){
     const k=CAT[selCat]||CAT["Por revisar"];
     $("#catHead").innerHTML = `<div class="banner" style="--cbg:${k.bg};--cfg:${k.fg}"><span class="bi">${k.i}</span><div><small>CATEGORÍA</small><h2>${esc(selCat)}</h2></div><button class="tile back" data-c="Todas">← Todas</button></div>`;
@@ -2891,7 +2897,7 @@ function drawSheet(){
         <dt>Fotografía</dt>${locOf(x)&&SHELVES[locOf(x)[0]]?`<dd><a href="${photoUrl(locOf(x))}" target="_blank" rel="noopener"><img class="shelfph" loading="lazy" src="${photoUrl(locOf(x))}" alt="Foto de la repisa ${locOf(x)}" onerror="this.parentNode.style.display='none'"></a><div class="small">Foto de la repisa ${locOf(x)}; el material está en una de estas cajas.</div></dd>`:`<dd class="pending">Pendiente</dd>`}
         <dt>Sugerencia pedagógica</dt><dd class="pending">Pendiente de desarrollar</dd>
         <dt>Edades sugeridas</dt><dd class="pending">Pendiente de definir</dd>
-        <dt>Código</dt><dd><b>${x.k}</b> <span class="small">(bodega ${x.k.split("-")[0]} · categoría ${x.k.split("-")[1]} · material ${x.k.split("-")[2]})</span></dd>
+        <dt>Código</dt><dd><b>${fullCode(x)}</b> <span class="small">(bodega ${codeParts(x).b} · ubicación ${codeParts(x).u==="00"?"00 = pendiente":codeParts(x).u} · categoría ${codeParts(x).c} · material ${codeParts(x).n} · 00 reservado)</span></dd>
         <dt>Inventario</dt><dd><span class="inv i${invOf(x).slice(2)}">${invOf(x)}</span> ${invOf(x)==="2025"?"Excel de inventario original":x.nuevo?"agregado desde el catálogo":"agregado con las fotos de los estantes"}${locOf(x)?` · <span class="small">verificado con foto 2026 (${locOf(x)})</span>`:` · <span class="small">sin verificar en 2026</span>`}</dd>
         ${x.nuevo?`<dt>Alta</dt><dd>Agregado el ${fmt(x.nuevo)}</dd>`:invOf(x)==="2025"?`<dt>Texto original</dt><dd class="small">${esc(x.d)} · fila ${x.id}</dd>`:""}
       </dl></div>
@@ -3000,7 +3006,7 @@ function drawLoans(){
   $("#loanList").innerHTML = L.length ? L.map(({x,m})=>{
     const k=CAT[x.c]||CAT["Por revisar"], d=m.fecha?days(m.fecha):0, late=m.prevista&&m.prevista<today();
     return `<div class="row" data-id="${x.id}" style="--cbg:${k.bg};cursor:pointer"><div class="dot">${k.i}</div>
-      <div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${x.k} · Con <b style="display:inline">${esc(m.persona||"—")}</b> desde ${fmt(m.fecha)} (${d===0?"hoy":d===1?"hace 1 día":"hace "+d+" días"})${m.prevista?` · ${late?`<span class="late">debía regresar el ${fmt(m.prevista)}</span>`:"regresa "+fmt(m.prevista)}`:""}</span></div>
+      <div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${fullCode(x)} · Con <b style="display:inline">${esc(m.persona||"—")}</b> desde ${fmt(m.fecha)} (${d===0?"hoy":d===1?"hace 1 día":"hace "+d+" días"})${m.prevista?` · ${late?`<span class="late">debía regresar el ${fmt(m.prevista)}</span>`:"regresa "+fmt(m.prevista)}`:""}</span></div>
       <button class="btn sm" data-devnow="${x.id}">Devolución</button></div>`;
   }).join("") : `<div class="empty" style="border:0">No hay materiales prestados en este momento.</div>`;
 }
@@ -3012,7 +3018,7 @@ function drawOrder(){
   $("#orderList").innerHTML = S.order.length ? S.order.map(id=>{
     const x=BY_ID[id], k=CAT[x.c]||CAT["Por revisar"], out=isOut(id);
     return `<div class="row" style="--cbg:${k.bg}"><div class="dot">${k.i}</div>
-      <div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${x.k} · ${esc(x.c)} · ${esc(ref(x.u))||"sin referencia"}${out?` · <span class="late" style="color:var(--warn)">ahora prestado a ${esc(current(id).persona||"—")}</span>`:""}</span></div>
+      <div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${fullCode(x)} · ${esc(x.c)} · ${esc(ref(x.u))||"sin referencia"}${out?` · <span class="late" style="color:var(--warn)">ahora prestado a ${esc(current(id).persona||"—")}</span>`:""}</span></div>
       <button class="btn sm ghost" data-add="${id}">Quitar</button></div>`;
   }).join("") : `<div class="empty" style="border:0">Tu pedido está vacío. Ve al catálogo y toca <b>+ Pedido</b> en los materiales que necesites.</div>`;
   $("#orderForm").style.display = S.order.length?"":"none";
@@ -3020,7 +3026,7 @@ function drawOrder(){
 function orderText(){
   const who=val("oWho")||"(sin nombre)", when=val("oWhen"), obs=val("oObs");
   return `Pedido a Bodega KB Primaria\nMaestra: ${who}${when?`\nLo necesita: ${fmt(when)}`:""}\n\n`+
-    S.order.map((id,i)=>{const x=BY_ID[id];return `${i+1}. [${x.k}] ${nice(x.d)} (${ref(x.u)||"sin ref."})`}).join("\n")+(obs?`\n\nComentarios: ${obs}`:"");
+    S.order.map((id,i)=>{const x=BY_ID[id];return `${i+1}. [${fullCode(x)}] ${nice(x.d)} (${ref(x.u)||"sin ref."})`}).join("\n")+(obs?`\n\nComentarios: ${obs}`:"");
 }
 
 /* ---------- estantes ---------- */
@@ -3047,7 +3053,7 @@ function drawHist(){
     all.map(m=>{const x=BY_ID[m.id]; if(!x) return "";
       return `<tr style="${m.void?"opacity:.5;text-decoration:line-through":""}"><td>${fmt(m.fecha)}</td>
         <td>${m.type==="salida"?`<span class="pill out">Salida</span>`:`<span class="pill ok">Devolución</span>`}</td>
-        <td><a href="#" data-id="${x.id}" style="color:var(--navy)">${esc(nice(x.d))}</a><div class="small">${x.k}</div></td>
+        <td><a href="#" data-id="${x.id}" style="color:var(--navy)">${esc(nice(x.d))}</a><div class="small">${fullCode(x)}</div></td>
         <td>${m.type==="salida"?esc(m.persona||"—")+(m.entrega?`<div class="small">entregó ${esc(m.entrega)}</div>`:""):"recibió "+esc(m.entrega||"—")}</td>
         <td class="small">${m.type==="devolucion"?(m.completo==="si"?"Completo":"Incompleto")+(m.cond?" · "+esc(m.cond):""):""}${m.obs?(m.type==="devolucion"?" · ":"")+esc(m.obs):""}${m.void?" (anulado)":""}</td></tr>`}).join("")+`</tbody></table>`
     : `<div class="empty" style="border:0">Aún no hay movimientos registrados.</div>`;
@@ -3064,13 +3070,13 @@ function csv(rows){ return "\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("
 function histCsv(){
   const rows=[["Fecha","Movimiento","Código","Fila fuente","Material","Categoría","Referencia original","Maestra que recibe","Entregó / recibió devolución","Devolución prevista","¿Completo?","Condición al regresar","Observaciones","Anulado","Registrado"]];
   S.moves.slice().sort((a,b)=>a.ts<b.ts?-1:1).forEach(m=>{const x=BY_ID[m.id]||{};
-    rows.push([m.fecha,m.type==="salida"?"Salida":"Devolución",x.k,m.id,x.d,x.c,x.u,m.persona||"",m.entrega||"",m.prevista||"",m.type==="devolucion"?(m.completo==="si"?"Sí":"No"):"",m.cond||"",m.obs||"",m.void?"Sí":"",m.ts]);});
+    rows.push([m.fecha,m.type==="salida"?"Salida":"Devolución",x.k?fullCode(x):"",m.id,x.d,x.c,x.u,m.persona||"",m.entrega||"",m.prevista||"",m.type==="devolucion"?(m.completo==="si"?"Sí":"No"):"",m.cond||"",m.obs||"",m.void?"Sí":"",m.ts]);});
   return csv(rows);
 }
 function invCsv(){
   const rows=[["Código","Fila fuente","Categoría","Subcategoría","Descripción original","Conjunto","Cantidad (dato original)","Cantidad actual","Ajustes de piezas","Comentarios","Ubicación validada","Inventario","Referencia original","Condición","Fecha revisión condición","Disponibilidad","Prestado a","Fecha del préstamo"]];
   ALL.forEach(x=>{const c=S.cond[x.id]||{}, cur=current(x.id), out=cur&&cur.type==="salida";
-    rows.push([x.k,x.id,x.c,x.s,x.d,x.g,x.q==="="?x.d:x.q||"-",qtyNum(x)??"",adjSum(x.id)||"",notesOf(x.id).map(n=>`${n.at} ${n.autor?n.autor+": ":""}${n.texto}`).join(" | "),locOf(x),invOf(x),x.u,c.v||"",c.at||"",isRemoved(x.id)?"Dado de baja":out?"En préstamo":"En bodega",out?cur.persona:"",out?cur.fecha:""]);});
+    rows.push([fullCode(x),x.id,x.c,x.s,x.d,x.g,x.q==="="?x.d:x.q||"-",qtyNum(x)??"",adjSum(x.id)||"",notesOf(x.id).map(n=>`${n.at} ${n.autor?n.autor+": ":""}${n.texto}`).join(" | "),locOf(x),invOf(x),x.u,c.v||"",c.at||"",isRemoved(x.id)?"Dado de baja":out?"En préstamo":"En bodega",out?cur.persona:"",out?cur.fecha:""]);});
   return csv(rows);
 }
 function merge(inc){
@@ -3112,8 +3118,8 @@ function newSheet(c){
     <label class="f" for="nSet">Conjunto (opcional)</label><input class="f-in" id="nSet" placeholder="Si forma parte de un juego o caja">
     <div class="btns" style="margin-top:14px"><button class="btn" data-do="saveNew">Guardar material</button><button class="btn ghost" data-do="close">Cancelar</button></div>
   </div></div>`;
-  const upd=()=>{ const v=$("#nCat").value; $("#nCode").innerHTML = v?codeHtml({k:nextCode(v)},"lg").replace('class="code lg"','class="code lg" style="--cfg:'+CAT[v].fg+';margin:0"'):"—"; };
-  $("#nCat").addEventListener("change",upd); upd();
+  const upd=()=>{ const v=$("#nCat").value; $("#nCode").innerHTML = v?codeHtml({k:nextCode(v),loc:val("nLoc").toUpperCase().replace(/\s/g,"")},"lg").replace('class="code lg"','class="code lg" style="--cfg:'+CAT[v].fg+';margin:0"'):"—"; };
+  $("#nCat").addEventListener("change",upd); $("#nLoc").addEventListener("input",upd); upd();
   $("#veil").classList.add("on"); document.body.style.overflow="hidden";
   setTimeout(()=>$("#nNom").focus(),60);
 }
@@ -3122,7 +3128,7 @@ function saveNew(){
   if(!d||!c) return toast("Escribe el nombre y elige la categoría");
   const x={id:Date.now(),c,s:"",q:val("nQty"),d:d.toUpperCase(),g:val("nSet").toUpperCase(),u:val("nRef").toUpperCase(),k:nextCode(c),nuevo:today()};
   const lc=val("nLoc").toUpperCase().replace(/\s/g,""); if(lc){ if(!/^[A-Z]{1,2}\d{1,2}$/.test(lc)) return toast("La ubicación debe ser como A1 o B3"); x.loc=lc; }
-  S.added.push(x); save(); rebuild(); refresh(); openSheet(x.id); toast("Material agregado con código "+x.k);
+  S.added.push(x); save(); rebuild(); refresh(); openSheet(x.id); toast("Material agregado con código "+fullCode(x));
 }
 function dataSheet(){
   openId=null;
@@ -3133,7 +3139,7 @@ function dataSheet(){
     <div class="sec"><h4>Respaldo</h4><div class="btns">
       <button class="btn" data-x="backup">Descargar respaldo</button>
       <label class="btn ghost" style="display:inline-block">Importar respaldo<input type="file" id="impFile" accept=".json,application/json" style="display:none"></label></div></div>
-    ${(()=>{const R=ALL.filter(x=>isRemoved(x.id)); return `<div class="sec"><h4>Materiales dados de baja (${R.length})</h4>${R.length?`<div class="list">${R.map(x=>`<div class="row"><div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${x.k} · baja el ${fmt(S.removed[x.id].at)}${S.removed[x.id].motivo?" · "+esc(S.removed[x.id].motivo):""}</span></div><button class="btn sm ghost" data-restore="${x.id}">Restaurar</button></div>`).join("")}</div>`:`<div class="small">Ninguno.</div>`}${S.added.length?`<div class="small" style="margin-top:8px">Materiales agregados en este dispositivo: ${S.added.length}. Inclúyelos en el respaldo para pasarlos a otros iPads.</div>`:""}</div>`})()}
+    ${(()=>{const R=ALL.filter(x=>isRemoved(x.id)); return `<div class="sec"><h4>Materiales dados de baja (${R.length})</h4>${R.length?`<div class="list">${R.map(x=>`<div class="row"><div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${fullCode(x)} · baja el ${fmt(S.removed[x.id].at)}${S.removed[x.id].motivo?" · "+esc(S.removed[x.id].motivo):""}</span></div><button class="btn sm ghost" data-restore="${x.id}">Restaurar</button></div>`).join("")}</div>`:`<div class="small">Ninguno.</div>`}${S.added.length?`<div class="small" style="margin-top:8px">Materiales agregados en este dispositivo: ${S.added.length}. Inclúyelos en el respaldo para pasarlos a otros iPads.</div>`:""}</div>`})()}
     <div class="sec"><h4>Para Excel</h4><div class="btns">
       <button class="btn ghost" data-x="inv">Inventario con estado actual (CSV)</button>
       <button class="btn ghost" data-x="hist">Historial de préstamos (CSV)</button></div></div>
@@ -3167,11 +3173,11 @@ function drawQr(){
   const fc=$("#qrCat"), fr=$("#qrRef");
   if(!fc.options.length){
     fc.innerHTML=`<option value="">Todas las categorías</option>`+CATS.filter(c=>cats.includes(c[0])).map(c=>`<option>${esc(c[0])}</option>`).join("");
-    fr.innerHTML=`<option value="">Todas las referencias</option>`+refs.map(r=>`<option value="${esc(r)}">${esc(ref(r))}</option>`).join("");
+    fr.innerHTML=`<option value="">Todas las ubicaciones</option><optgroup label="Ubicación validada (fotos)">`+[...new Set(DATA.map(locOf).filter(Boolean))].sort().map(l=>`<option value="loc:${l}">${l}</option>`).join("")+`</optgroup><optgroup label="Referencia original del Excel">`+refs.map(r=>`<option value="${esc(r)}">${esc(ref(r))}</option>`).join("")+`</optgroup>`;
   }
   $("#qrBase").value = S.base || "";
   $("#qrAuto").textContent = (!S.base && baseUrl()) ? "Dirección que usarán los códigos: "+baseUrl() : "";
-  let arr = DATA.filter(x=>(!fc.value||x.c===fc.value)&&(!fr.value||x.u===fr.value));
+  let arr = DATA.filter(x=>(!fc.value||x.c===fc.value)&&(!fr.value||(fr.value.startsWith("loc:")?locOf(x)===fr.value.slice(4):x.u===fr.value)));
   if(qrOnly!=null){ arr = arr.filter(x=>x.id===qrOnly); }
   $("#qrOnlyNote").innerHTML = qrOnly!=null ? `Mostrando solo una etiqueta. <a href="#" data-qrall="1">Ver todas</a>` : "";
   $("#qrCount").textContent = arr.length+(arr.length===1?" etiqueta":" etiquetas");

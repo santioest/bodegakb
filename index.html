@@ -2723,10 +2723,10 @@ function nextCode(c){
   return "1-"+cc+"-"+String(mx+1).padStart(3,"0");
 }
 const CATNUM = {"Juegos didácticos":"01","Pensamiento matemático":"02","Lenguajes":"03","Inglés":"04","Geografía":"05","Material de manualidades":"06","Artes":"07","Artículos de papelería":"08","Teatro":"09","Fechas cívicas":"10","Eventos":"11","Por revisar":"99"};
-function codeParts(x){ const [b,c,n]=x.k.split("-"); return {b, u:locOf(x)||"00", c, n, r:"00"}; }
-function fullCode(x){ const p=codeParts(x); return [p.b,p.u,p.c,p.n,p.r].join("-"); }
+function codeParts(x){ const [b,c,n]=x.k.split("-"); return {b, u:locOf(x)||"00", c, n}; }
+function fullCode(x){ const p=codeParts(x); return [p.b,p.u,p.c,p.n].join("-"); }
 const alnum = s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");
-function codeHtml(x,cls){ const p=codeParts(x); return `<span class="code${cls?" "+cls:""}" title="Bodega ${p.b} · ubicación ${p.u==="00"?"pendiente":p.u} · categoría ${p.c} · material ${p.n} · reservado ${p.r}"><span class="b">${p.b}</span><span class="u${p.u==="00"?" pend":""}">${p.u}</span><span class="c">${p.c}</span><span>${p.n}</span><span class="r">${p.r}</span></span>`; }
+function codeHtml(x,cls){ const p=codeParts(x); return `<span class="code${cls?" "+cls:""}" title="Bodega ${p.b} · ubicación ${p.u==="00"?"pendiente":p.u} · categoría ${p.c} · material ${p.n}"><span class="b">${p.b}</span><span class="u${p.u==="00"?" pend":""}">${p.u}</span><span class="c">${p.c}</span><span>${p.n}</span></span>`; }
 const digits = s=>String(s).replace(/\D/g,"");
 const CONDS = ["En buen estado","Incompleto","Muy usado"];
 
@@ -2834,7 +2834,7 @@ function drawHome(hasQ){
   const counts={}; DATA.forEach(x=>counts[x.c]=(counts[x.c]||0)+1);
   $("#home").innerHTML = showHome ? `<div class="sectitle"><h2>Explora por categoría</h2><span>Toca una categoría para ver sus materiales</span></div>
     <div class="tiles">${CATS.filter(c=>counts[c[0]]).map(([n,i,bg,fg])=>`<button class="tile" data-c="${esc(n)}" style="--cbg:${bg};--cfg:${fg}"><span class="ti">${i}</span><span class="tc">${CATNUM[n]}</span><b>${esc(n)}</b><em>${counts[n]} ${counts[n]===1?"material":"materiales"}</em></button>`).join("")}</div>
-    <div class="legend"><span>¿Cómo leer el código?</span>${codeHtml({k:"1-06-012",loc:"A2"},"")}<span><b>1</b> = bodega de Primaria</span><span><b>A2</b> = estante y repisa (00 si falta ubicarlo)</span><span><b>06</b> = categoría (ver mosaicos)</span><span><b>012</b> = número del material</span><span><b>00</b> = libre para datos futuros</span></div>` : "";
+    <div class="legend"><span>¿Cómo leer el código?</span>${codeHtml({k:"1-06-012",loc:"A2"},"")}<span><b>1</b> = bodega de Primaria</span><span><b>A2</b> = estante y repisa (00 si falta ubicarlo)</span><span><b>06</b> = categoría (ver mosaicos)</span><span><b>012</b> = número del material</span></div>` : "";
   if(selCat!=="Todas"){
     const k=CAT[selCat]||CAT["Por revisar"];
     $("#catHead").innerHTML = `<div class="banner" style="--cbg:${k.bg};--cfg:${k.fg}"><span class="bi">${k.i}</span><div><small>CATEGORÍA</small><h2>${esc(selCat)}</h2></div><button class="tile back" data-c="Todas">← Todas</button></div>`;
@@ -2919,7 +2919,7 @@ function drawSheet(){
         <dt>Fotografía</dt>${locOf(x)&&SHELVES[locOf(x)[0]]?`<dd><a href="${photoUrl(locOf(x))}" target="_blank" rel="noopener"><img class="shelfph" loading="lazy" src="${photoUrl(locOf(x))}" alt="Foto de la repisa ${locOf(x)}" onerror="this.parentNode.style.display='none'"></a><div class="small">Foto de la repisa ${locOf(x)}; el material está en una de estas cajas.</div></dd>`:`<dd class="pending">Pendiente</dd>`}
         <dt>Sugerencia pedagógica</dt><dd class="pending">Pendiente de desarrollar</dd>
         <dt>Edades sugeridas</dt><dd class="pending">Pendiente de definir</dd>
-        <dt>Código</dt><dd><b>${fullCode(x)}</b> <span class="small">(bodega ${codeParts(x).b} · ubicación ${codeParts(x).u==="00"?"00 = pendiente":codeParts(x).u} · categoría ${codeParts(x).c} · material ${codeParts(x).n} · 00 reservado)</span></dd>
+        <dt>Código</dt><dd><b>${fullCode(x)}</b> <span class="small">(bodega ${codeParts(x).b} · ubicación ${codeParts(x).u==="00"?"00 = pendiente":codeParts(x).u} · categoría ${codeParts(x).c} · material ${codeParts(x).n})</span></dd>
         <dt>Inventario</dt><dd><span class="inv i${invOf(x).slice(2)}">${invOf(x)}</span> ${invOf(x)==="2025"?"Excel de inventario original":x.nuevo?"agregado desde el catálogo":"agregado con las fotos de los estantes"}${locOf(x)?` · <span class="small">verificado con foto 2026 (${locOf(x)})</span>`:` · <span class="small">sin verificar en 2026</span>`}</dd>
         ${x.nuevo?`<dt>Alta</dt><dd>Agregado el ${fmt(x.nuevo)}</dd>`:invOf(x)==="2025"?`<dt>Texto original</dt><dd class="small">${esc(x.d)} · fila ${x.id}</dd>`:""}
       </dl></div>

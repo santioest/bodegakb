@@ -171,6 +171,9 @@ b.locv.big{display:inline-block;padding:3px 8px;border-radius:7px;font-size:14px
 .status:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
 .status.gone{background:var(--badbg);color:var(--bad)}
 .status.ok{background:var(--okbg);color:var(--ok)}.status.out{background:var(--warnbg);color:var(--warn)}
+body:not(.admin) .adm{display:none!important}
+body:not(.admin) #condOpts .opt{pointer-events:none}body:not(.admin) #condOpts .opt:not(.on){display:none}
+.admbtn.on{background:#2fa36b33;border-color:#2fa36b88}
 .syncdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle;background:#9aa3ad}.syncdot.off{display:none}.syncdot.ok{background:#2fa36b}.syncdot.busy{background:#d2ad5f}.syncdot.bad{background:#d9534f}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;transition:.22s;z-index:40;pointer-events:none;max-width:90vw;box-shadow:0 8px 24px #0003}
 .toast.on{opacity:1;transform:translateX(-50%)}
@@ -262,8 +265,9 @@ svg.ci{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none
   <div class="top">
     <div class="logo"><span>KB</span></div>
     <div class="brand"><small>COLEGIO KB · CATÁLOGO DIGITAL</small><b>Bodega de Primaria</b></div>
-    <button class="iconbtn" id="btnQr" data-go="qr" aria-label="Etiquetas QR"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg><span>Etiquetas QR</span></button>
-    <button class="iconbtn" id="btnData" aria-label="Respaldo y exportación"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Respaldo</span><i id="syncDot" class="syncdot off"></i></button>
+    <button class="iconbtn admbtn" id="btnAdm" aria-label="Administrador"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="admLbl">Entrar como admin</span></button>
+    <button class="iconbtn adm" id="btnQr" data-go="qr" aria-label="Etiquetas QR"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg><span>Etiquetas QR</span></button>
+    <button class="iconbtn adm" id="btnData" aria-label="Respaldo y exportación"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Respaldo</span><i id="syncDot" class="syncdot off"></i></button>
   </div>
   <div class="stats" id="stats"></div>
   <nav class="tabs" id="tabs">
@@ -294,7 +298,7 @@ svg.ci{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none
     </div>
     <div id="home"></div>
     <div id="catHead"></div>
-    <div class="meta"><span id="count"></span><span id="catNote"></span><button class="btn sm ghost" data-do="new">+ Agregar material</button></div>
+    <div class="meta"><span id="count"></span><span id="catNote"></span><button class="btn sm ghost adm" data-do="new">+ Agregar material</button></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -319,7 +323,7 @@ svg.ci{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none
       <textarea class="f-in" id="oObs" placeholder="Opcional"></textarea>
       <div class="btns" style="margin-top:14px">
         <button class="btn gold" id="oShare">Compartir pedido</button>
-        <button class="btn" id="oLend">Registrar como préstamo</button>
+        <button class="btn adm" id="oLend">Registrar como préstamo</button>
         <button class="btn ghost" id="oClear">Vaciar pedido</button>
       </div>
     </div>
@@ -2903,11 +2907,11 @@ function drawSheet(){
       <div><div class="cat" style="--cfg:${k.fg}">${esc(x.c)}${x.s?" · "+esc(x.s):""}</div><h3>${esc(nice(x.d))}</h3>${codeHtml(x,"lg")}</div>
       <button class="close" data-do="close" aria-label="Cerrar">×</button></div>
     <div class="sbody">
-      ${isRemoved(x.id)?`<div class="sec"><div class="status gone">Dado de baja el ${fmt(S.removed[x.id].at)}${S.removed[x.id].motivo?" · "+esc(S.removed[x.id].motivo):""}</div><div class="btns"><button class="btn" data-do="restore">Restaurar material</button></div></div>`:`<div class="sec">
+      ${isRemoved(x.id)?`<div class="sec"><div class="status gone">Dado de baja el ${fmt(S.removed[x.id].at)}${S.removed[x.id].motivo?" · "+esc(S.removed[x.id].motivo):""}</div><div class="btns adm"><button class="btn" data-do="restore">Restaurar material</button></div></div>`:`<div class="sec">
         ${out?`<div class="status out">En préstamo · ${esc(cur.persona||"—")} · desde ${fmt(cur.fecha)}${cur.prevista?` · regresa ${fmt(cur.prevista)}`:""}</div>`
              :`<div class="status ok">En bodega${cur?"":" · sin préstamos registrados"}</div>`}
         <div class="btns">
-          ${out?`<button class="btn" data-do="dev">Registrar devolución</button>`:`<button class="btn" data-do="sal">Registrar préstamo</button>`}
+          ${out?`<button class="btn adm" data-do="dev">Registrar devolución</button>`:`<button class="btn adm" data-do="sal">Registrar préstamo</button>`}
           <button class="btn ghost" data-add="${x.id}">${S.order.includes(x.id)?"✓ Quitar del pedido":"+ Agregar a mi pedido"}</button>
         </div>
       </div>`}
@@ -2927,12 +2931,12 @@ function drawSheet(){
       ${qrSection(x)}
       <div class="sec"><h4>Condición${cond?` · revisada el ${fmt(cond.at)}`:""}</h4>
         <div class="opts" id="condOpts">${CONDS.map(c=>`<button class="opt${cond&&cond.v===c?" on":""}" data-cond="${c}">${c}</button>`).join("")}</div>
-        ${cond?"":`<div class="small" style="margin-top:6px">Sin revisar. Márcala al revisar físicamente el material.</div>`}
+        ${cond?"":`<div class="small" style="margin-top:6px">Sin revisar.<span class="adm"> Márcala al revisar físicamente el material.</span></div>`}
       </div>
       <div class="sec" id="notesSec"><h4>Comentarios${notesOf(x.id).length?" ("+notesOf(x.id).length+")":""}</h4>
-        ${notesOf(x.id).map(n=>`<div class="note-c"><div>${esc(n.texto).replace(/\n/g,"<br>")}</div><div class="small">${n.autor?esc(n.autor)+" · ":""}${fmt(n.at)} · <a href="#" data-nvoid="${n.nid}">Borrar</a></div></div>`).join("")}
-        <textarea class="f-in" id="fNota" placeholder="Escribe un comentario: piezas que faltan, ideas de uso, dónde se guardó…" style="min-height:64px"></textarea>
-        <div class="btns" style="margin-top:8px;align-items:center"><input class="f-in" id="fNotaAut" value="${esc(S.me)}" placeholder="Tu nombre" style="max-width:220px"><button class="btn sm" data-do="saveNota">Agregar comentario</button></div>
+        ${notesOf(x.id).map(n=>`<div class="note-c"><div>${esc(n.texto).replace(/\n/g,"<br>")}</div><div class="small">${n.autor?esc(n.autor)+" · ":""}${fmt(n.at)}<span class="adm"> · <a href="#" data-nvoid="${n.nid}">Borrar</a></span></div></div>`).join("")}
+        <div class="adm"><textarea class="f-in" id="fNota" placeholder="Escribe un comentario: piezas que faltan, ideas de uso, dónde se guardó…" style="min-height:64px"></textarea>
+        <div class="btns" style="margin-top:8px;align-items:center"><input class="f-in" id="fNotaAut" value="${esc(S.me)}" placeholder="Tu nombre" style="max-width:220px"><button class="btn sm" data-do="saveNota">Agregar comentario</button></div></div>${notesOf(x.id).length?"":`<div class="small">Sin comentarios.</div>`}
       </div>
       <div class="sec"><h4>Historial de este material</h4>
         ${hist.length?hist.map(m=>m.type==="ajuste"?adjHtml(m):mvHtml(m)).join(""):`<div class="small">Todavía no hay movimientos.</div>`}
@@ -2947,20 +2951,20 @@ function drawSheet(){
         <label class="f">¿Cuántas piezas llegaron?</label><input class="f-in" id="fPz" type="number" min="1" inputmode="numeric" value="1" style="max-width:160px">
         <label class="f">Nota</label><input class="f-in" id="fMot" placeholder="Ej. compra, donación…">
         <div class="btns" style="margin-top:12px"><button class="btn" data-do="confirmMas">Guardar</button><button class="btn ghost" data-do="cancel">Cancelar</button></div></div>`
-        :`<div class="sec"><h4>Administrar</h4><div class="btns"><button class="btn sm ghost" data-do="mas">+ Agregar piezas</button><button class="btn sm danger" data-do="baja">Dar de baja (piezas o todo)</button></div></div>`}
+        :`<div class="sec adm"><h4>Administrar</h4><div class="btns"><button class="btn sm ghost" data-do="mas">+ Agregar piezas</button><button class="btn sm danger" data-do="baja">Dar de baja (piezas o todo)</button></div></div>`}
     </div>`;
 }
 function notesOf(id){ return S.notes.filter(n=>n.id===id&&!n.void).sort((a,b)=>a.ts<b.ts?1:-1); }
 function adjHtml(a){
   return `<div class="mv adj${a.void?" void":""}"><b>${a.delta<0?"Baja de piezas":"Piezas agregadas"}</b> ${fmt(a.at)} · ${a.delta<0?"−"+(-a.delta):"+"+a.delta} ${Math.abs(a.delta)===1?"pieza":"piezas"}${a.quien?" · "+esc(a.quien):""}${a.motivo?`<div class="small">${esc(a.motivo)}</div>`:""}
-    ${a.void?`<div class="small">Anulado</div>`:`<div style="margin-top:4px"><button class="btn sm danger" data-avoid="${a.aid}" style="padding:4px 9px;font-size:12px">Anular</button></div>`}</div>`;
+    ${a.void?`<div class="small">Anulado</div>`:`<div class="adm" style="margin-top:4px"><button class="btn sm danger" data-avoid="${a.aid}" style="padding:4px 9px;font-size:12px">Anular</button></div>`}</div>`;
 }
 function mvHtml(m){
   const s = m.type==="salida"
     ? `<b>Salida</b> ${fmt(m.fecha)} · la recibe <b>${esc(m.persona||"—")}</b>${m.entrega?` · entregó ${esc(m.entrega)}`:""}${m.prevista?` · regreso previsto ${fmt(m.prevista)}`:""}`
     : `<b>Devolución</b> ${fmt(m.fecha)} · recibió ${esc(m.entrega||"—")} · ${m.completo==="si"?`<span class="pill ok">Completo</span>`:`<span class="pill bad">Incompleto</span>`}${m.cond?` · ${esc(m.cond)}`:""}`;
   return `<div class="mv${m.void?" void":""}">${s}${m.obs?`<div class="small">${esc(m.obs)}</div>`:""}
-    ${m.void?`<div class="small">Anulado</div>`:`<div style="margin-top:4px"><button class="btn sm danger" data-void="${m.mid}" style="padding:4px 9px;font-size:12px">Anular</button></div>`}</div>`;
+    ${m.void?`<div class="small">Anulado</div>`:`<div class="adm" style="margin-top:4px"><button class="btn sm danger" data-void="${m.mid}" style="padding:4px 9px;font-size:12px">Anular</button></div>`}</div>`;
 }
 function val(id){ const e=document.getElementById(id); return e?e.value.trim():""; }
 function sheetAction(act, el){
@@ -3030,7 +3034,7 @@ function drawLoans(){
     const k=CAT[x.c]||CAT["Por revisar"], d=m.fecha?days(m.fecha):0, late=m.prevista&&m.prevista<today();
     return `<div class="row" data-id="${x.id}" style="--cbg:${k.bg};cursor:pointer"><div class="dot">${k.i}</div>
       <div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${fullCode(x)} · Con <b style="display:inline">${esc(m.persona||"—")}</b> desde ${fmt(m.fecha)} (${d===0?"hoy":d===1?"hace 1 día":"hace "+d+" días"})${m.prevista?` · ${late?`<span class="late">debía regresar el ${fmt(m.prevista)}</span>`:"regresa "+fmt(m.prevista)}`:""}</span></div>
-      <button class="btn sm" data-devnow="${x.id}">Devolución</button></div>`;
+      <button class="btn sm adm" data-devnow="${x.id}">Devolución</button></div>`;
   }).join("") : `<div class="empty" style="border:0">No hay materiales prestados en este momento.</div>`;
 }
 
@@ -3158,12 +3162,7 @@ function dataSheet(){
   const nC = Object.keys(S.cond).length;
   $("#sheet").innerHTML = `<div class="shead" style="--cbg:#eef1f5"><span class="big">💾</span><div><h3>Respaldo y exportación</h3><div class="small">${S.moves.length} movimientos · ${nC} materiales con condición revisada</div></div><button class="close" data-do="close" aria-label="Cerrar">×</button></div>
   <div class="sbody">
-    <div class="sec"><h4>Sincronización entre iPads</h4>
-      <div class="note" style="margin-bottom:10px">Con la sincronización, los préstamos, devoluciones, bajas, materiales agregados y comentarios se guardan en una hoja de Google y todos los iPads los ven. Sin internet se sigue usando igual y se sube al reconectar.</div>
-      <div class="small" id="syncState" style="font-weight:600;margin-bottom:8px"></div>
-      <label class="f" for="syClave">Clave del personal</label><input class="f-in" id="syClave" type="password" autocomplete="off" value="${esc(syncCfg().clave||"")}" placeholder="La clave que te dio la coordinación" style="max-width:320px">
-      <details style="margin-top:8px"><summary class="small">Dirección de la hoja (avanzado)</summary><input class="f-in" id="syUrl" value="${esc(syncCfg().url||"")}" placeholder="${esc(DEFAULT_SYNC||"https://script.google.com/macros/s/…/exec")}"></details>
-      <div class="btns" style="margin-top:10px"><button class="btn" data-x="syncSave">Conectar y sincronizar</button>${syncOn()?`<button class="btn ghost" data-x="syncOff">Desconectar este iPad</button>`:""}</div></div>
+    <div class="sec"><h4>Sincronización entre iPads</h4><div class="small" id="syncState" style="font-weight:600;margin-bottom:8px"></div><details><summary class="small">Dirección de la hoja (avanzado)</summary><input class="f-in" id="syUrl" value="${esc(syncCfg().url||"")}" placeholder="${esc(DEFAULT_SYNC||"https://script.google.com/macros/s/…/exec")}"><div class="btns" style="margin-top:8px"><button class="btn sm ghost" data-x="syncSave">Guardar dirección</button></div></details>
     <div class="sec"><div class="note">${syncOn()?"Además de la hoja, puedes descargar un respaldo de este iPad cuando quieras.":"Mientras no esté conectada la sincronización, los préstamos se guardan <b>en este dispositivo</b>. Descarga un respaldo de vez en cuando. Si se registran préstamos en otro iPad, importa su respaldo aquí: se juntan sin borrar ni duplicar nada."}</div></div>
     <div class="sec"><h4>Respaldo</h4><div class="btns">
       <button class="btn" data-x="backup">Descargar respaldo</button>
@@ -3182,7 +3181,26 @@ const DEFAULT_SYNC = "https://script.google.com/macros/s/AKfycbzcaMJPMi1iOhlI0sq
 const SY = {busy:false, last:null, err:"", t:null};
 function syncCfg(){ S.sync = S.sync || {}; return S.sync; }
 function syncUrl(){ return (syncCfg().url || DEFAULT_SYNC || "").trim(); }
-function syncOn(){ return !!(syncUrl() && syncCfg().clave); }
+function syncOn(){ return !!syncUrl(); }
+function isAdmin(){ const c=syncCfg(); return !!(c.clave && c.admin); }
+function paintAdmin(){ document.body.classList.toggle("admin",isAdmin()); const b=$("#btnAdm"); if(b){ b.classList.toggle("on",isAdmin()); $("#admLbl").textContent=isAdmin()?"Admin ✓":"Entrar como admin"; } }
+function admSheet(){
+  openId=null; mode=null;
+  const on=isAdmin();
+  $("#sheet").innerHTML = `<div class="shead" style="--cbg:#eef1f5"><span class="big">🔒</span><div><h3>${on?"Modo administrador":"Entrar como administrador"}</h3><div class="small">${on?"Este iPad puede registrar préstamos, devoluciones, altas, bajas y comentarios.":"Las maestras pueden consultar y armar su pedido sin entrar."}</div></div><button class="close" data-do="close" aria-label="Cerrar">×</button></div>
+  <div class="sbody"><div class="sec">${on?`<div class="small" id="syncState" style="font-weight:600;margin-bottom:10px"></div><div class="btns"><button class="btn" data-x="syncNow">Sincronizar ahora</button><button class="btn ghost" data-x="admOut">Salir de administrador</button></div>`
+  :`<label class="f" for="admPass">Contraseña de administrador</label><input class="f-in" id="admPass" type="password" autocomplete="current-password" style="max-width:320px"><div class="btns" style="margin-top:12px"><button class="btn" data-x="admIn">Entrar</button></div>`}</div></div>`;
+  $("#veil").classList.add("on"); document.body.style.overflow="hidden";
+  syncPaint(); const i=$("#admPass"); if(i){ setTimeout(()=>i.focus(),60); i.addEventListener("keydown",e=>{ if(e.key==="Enter") $("[data-x=admIn]").click(); }); }
+}
+async function admLogin(pass){
+  const url=syncUrl(); if(!url) return toast("Falta la dirección de la hoja");
+  try{
+    const d=await (await fetch(url+(url.includes("?")?"&":"?")+"clave="+encodeURIComponent(pass)+"&_="+Date.now(),{cache:"no-store"})).json();
+    if(!d.ok||!d.admin) return toast("Contraseña incorrecta");
+    const c=syncCfg(); c.clave=pass; c.admin=true; SY.err=""; save(); paintAdmin(); refresh(); closeSheet(); toast("Entraste como administrador"); sync();
+  }catch(e){ toast("No se pudo conectar. Revisa el internet."); }
+}
 function records(){
   const r={};
   S.moves.forEach(m=>{ if(m.mid) r["move:"+m.mid]=["move",m]; });
@@ -3203,21 +3221,22 @@ function fromRecords(recs){
 }
 function syncSoon(ms){ if(!syncOn()) return; clearTimeout(SY.t); SY.t=setTimeout(sync, ms==null?1500:ms); }
 async function sync(manual){
-  if(!syncOn()){ if(manual) toast("Falta la dirección o la clave de sincronización"); return; }
+  if(!syncOn()){ if(manual) toast("Falta la dirección de la hoja"); return; }
   if(SY.busy){ syncSoon(); return; }
   if(!navigator.onLine){ SY.err="Sin internet: se sube cuando vuelva la conexión"; syncPaint(); return; }
   SY.busy=true; syncPaint();
   const cfg=syncCfg(), url=syncUrl();
   try{
-    const g=await fetch(url+(url.includes("?")?"&":"?")+"clave="+encodeURIComponent(cfg.clave)+"&_="+Date.now(),{cache:"no-store"});
+    const g=await fetch(url+(url.includes("?")?"&":"?")+(cfg.clave&&cfg.admin?"clave="+encodeURIComponent(cfg.clave)+"&":"")+"_="+Date.now(),{cache:"no-store"});
     const d=await g.json();
-    if(!d.ok) throw new Error(d.error==="clave"?"La clave no es correcta":"Error del servidor");
+    if(!d.ok && d.error==="clave" && cfg.admin){ cfg.admin=false; paintAdmin(); refresh(); throw new Error("La contraseña de administrador cambió; vuelve a entrar"); }
+    if(!d.ok) throw new Error("Error del servidor");
     const before=JSON.stringify([S.moves,S.adj,S.notes,S.added,S.removed,S.cond]);
     const inc=fromRecords(d.recs);
     // lo que ya está en la hoja no se vuelve a subir
     const sent=cfg.sent||{}; (d.recs||[]).forEach(o=>{ if(o&&o.k) sent[o.k]=JSON.stringify(o.rec); });
     merge(inc, true);
-    const recs=[]; Object.entries(records()).forEach(([k,[kind,rec]])=>{ const s=JSON.stringify(rec); if(sent[k]!==s) recs.push({k,kind,rec}); });
+    const recs=[]; if(isAdmin()) Object.entries(records()).forEach(([k,[kind,rec]])=>{ const s=JSON.stringify(rec); if(sent[k]!==s) recs.push({k,kind,rec}); });
     for(let i=0;i<recs.length;i+=200){
       const chunk=recs.slice(i,i+200);
       const p=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({clave:cfg.clave,dispositivo:S.me||cfg.disp||"",recs:chunk})});
@@ -3233,7 +3252,6 @@ async function sync(manual){
 }
 function syncText(){
   if(!syncUrl()) return "Sin conectar: los préstamos se guardan solo en este iPad.";
-  if(!syncCfg().clave) return "Falta escribir la clave para conectar este iPad.";
   if(SY.busy) return "Sincronizando…";
   if(SY.err) return "⚠️ "+SY.err;
   if(SY.last) return "Conectado · última sincronización "+SY.last.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
@@ -3308,6 +3326,7 @@ function toggleOrder(id){
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-add],[data-id],[data-do],[data-void],[data-cond],[data-devnow],[data-x],[data-restore],[data-avoid],[data-nvoid],[data-qrv],[data-qrall],[data-go],.chip,.tile,.tab,#segAvail button,.opts .opt");
   if(!t) return;
+  if(!isAdmin() && (t.dataset.nvoid||t.dataset.avoid||t.dataset.restore||t.dataset.void||t.dataset.cond||t.dataset.devnow||(t.dataset.do && !["close","cancel"].includes(t.dataset.do)))){ e.preventDefault(); return toast("Solo el administrador puede hacer cambios"); }
   if(t.dataset.nvoid){ e.preventDefault(); const n=S.notes.find(n=>n.nid===t.dataset.nvoid); if(n && window.confirm("¿Borrar este comentario?")){ n.void=true; save(); refresh(); } return; }
   if(t.dataset.avoid){ const a=S.adj.find(a=>a.aid===t.dataset.avoid); if(a && window.confirm("¿Anular este ajuste de piezas?")){ a.void=true; save(); refresh(); } return; }
   if(t.dataset.restore){ S.removed[t.dataset.restore]={on:false,at:today(),ts:new Date().toISOString()}; save(); refresh(); dataSheet(); return toast("Material restaurado"); }
@@ -3324,8 +3343,11 @@ document.addEventListener("click",e=>{
   if(t.dataset.void){ const m=S.moves.find(m=>m.mid===t.dataset.void); if(m && window.confirm("¿Anular este movimiento? Seguirá visible en el historial como anulado.")){ m.void=true; save(); refresh(); } return; }
   if(t.dataset.x){
     const d=today();
-    if(t.dataset.x==="syncSave"){ const c=syncCfg(); c.clave=val("syClave"); let u=($("#syUrl")||{}).value||""; u=u.trim(); if(u && !/^https?:\/\//i.test(u)) return toast("La dirección debe empezar con https://"); if(u!==(c.url||"")){ c.url=u; c.sent={}; } if(!syncUrl()) return toast("Falta la dirección de la hoja"); if(!c.clave) return toast("Escribe la clave"); SY.err=""; save(); dataSheet(); return sync(true); }
-    if(t.dataset.x==="syncOff"){ if(window.confirm("¿Desconectar este iPad de la hoja? Lo que ya se guardó en la hoja no se borra.")){ S.sync={}; SY.err=""; SY.last=null; save(); dataSheet(); syncPaint(); } return; }
+    if(t.dataset.x==="admIn") return admLogin(val("admPass"));
+    if(t.dataset.x==="admOut"){ const c=syncCfg(); c.clave=""; c.admin=false; paintAdmin(); save(); refresh(); closeSheet(); return toast("Saliste del modo administrador"); }
+    if(t.dataset.x==="syncNow") return sync(true);
+    if(t.dataset.x==="syncSave"){ const c=syncCfg(); let u=($("#syUrl")||{}).value||""; u=u.trim(); if(u && !/^https?:\/\//i.test(u)) return toast("La dirección debe empezar con https://"); if(u!==(c.url||"")){ c.url=u; c.sent={}; } if(!syncUrl()) return toast("Falta la dirección de la hoja"); SY.err=""; save(); dataSheet(); return sync(true); }
+    if(false){ if(window.confirm("¿Desconectar este iPad de la hoja? Lo que ya se guardó en la hoja no se borra.")){ S.sync={}; SY.err=""; SY.last=null; save(); dataSheet(); syncPaint(); } return; }
     if(t.dataset.x==="backup") download(`BodegaKB_respaldo_${d}.json`, JSON.stringify({app:"bodegaKB",version:2,exported:new Date().toISOString(),moves:S.moves,cond:S.cond,added:S.added,removed:S.removed,adj:S.adj,notes:S.notes},null,1),"application/json");
     if(t.dataset.x==="inv") download(`BodegaKB_inventario_${d}.csv`, invCsv(),"text/csv;charset=utf-8");
     if(t.dataset.x==="hist") download(`BodegaKB_historial_${d}.csv`, histCsv(),"text/csv;charset=utf-8");
@@ -3352,13 +3374,14 @@ $("#qrPrint").addEventListener("click",()=>{ if(!baseUrl()) return toast("Primer
 function openFromHash(){ const m=location.hash.match(/^#m=(\d+)/); if(m && BY_ID[+m[1]]){ show("cat"); openSheet(+m[1]); } }
 window.addEventListener("hashchange",openFromHash);
 $("#btnData").addEventListener("click",dataSheet);
+$("#btnAdm").addEventListener("click",admSheet);
 $("#oShare").addEventListener("click",async()=>{
   const text=orderText();
   if(navigator.share){ try{ await navigator.share({title:"Pedido Bodega KB",text}); return; }catch(e){ if(e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(text); toast("Pedido copiado: pégalo en WhatsApp o correo"); }
   catch(e){ download("Pedido_BodegaKB.txt",text,"text/plain"); }
 });
-$("#oLend").addEventListener("click",()=>{
+$("#oLend").addEventListener("click",()=>{ if(!isAdmin()) return toast("Solo el administrador puede registrar préstamos");
   const who=val("oWho"); if(!who) return toast("Escribe el nombre de la maestra");
   const ids=S.order.filter(id=>!isOut(id)), skipped=S.order.length-ids.length, obs=val("oObs"), prev=val("oWhen");
   ids.forEach(id=>S.moves.push(mkMove(id,"salida",{persona:who,fecha:today(),entrega:S.me||"",prevista:prev,obs:obs?("Pedido: "+obs):""})));
@@ -3369,8 +3392,7 @@ $("#oLend").addEventListener("click",()=>{
 $("#oClear").addEventListener("click",()=>{ S.order=[]; save(); refresh(); });
 window.addEventListener("storage",e=>{ if(e.key===KEY){ S=load(); refresh(); } });
 
-(function(){ const m=location.hash.match(/[#&]clave=([^&]+)/); if(m){ syncCfg().clave=decodeURIComponent(m[1]); save(); history.replaceState(null,"",location.pathname); setTimeout(()=>toast(syncUrl()?"iPad conectado a la hoja compartida":"Clave guardada"),400); } })();
-drawChips(); refresh(); openFromHash(); syncPaint(); syncSoon(300);
+paintAdmin(); drawChips(); refresh(); openFromHash(); syncPaint(); syncSoon(300);
 </script>
 </body>
 </html>

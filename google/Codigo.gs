@@ -1,7 +1,7 @@
 /**
  * Catálogo digital Bodega KB · sincronización con Google Sheets
  * Pega este código en Extensiones → Apps Script de tu hoja de cálculo.
- * 1) Cambia la CLAVE de abajo por una palabra que solo conozca el personal.
+ * 1) Cambia la CLAVE de abajo: es la contraseña de administrador del catálogo.
  * 2) Implementar → Nueva implementación → Aplicación web
  *    Ejecutar como: Yo · Quién tiene acceso: Cualquier usuario
  * 3) Copia la URL que termina en /exec y pégala en el catálogo (Respaldo → Sincronización).
@@ -25,8 +25,11 @@ function salida_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+// Cualquiera puede leer (ver qué está prestado). Solo quien tiene la CLAVE (administrador) puede escribir.
 function doGet(e) {
-  if (!e || !e.parameter || e.parameter.clave !== CLAVE) return salida_({ok:false, error:'clave'});
+  const p = (e && e.parameter) || {};
+  if (p.clave && p.clave !== CLAVE) return salida_({ok:false, error:'clave'});
+  const admin = p.clave === CLAVE;
   const sh = hoja_();
   const n = sh.getLastRow();
   const filas = n > 1 ? sh.getRange(2, 1, n - 1, 3).getValues() : [];
@@ -34,7 +37,7 @@ function doGet(e) {
   filas.forEach(function (f) {
     try { recs.push({k: f[0], kind: f[1], rec: JSON.parse(f[2])}); } catch (err) {}
   });
-  return salida_({ok:true, recs: recs, ahora: new Date().toISOString()});
+  return salida_({ok:true, admin: admin, recs: recs, ahora: new Date().toISOString()});
 }
 
 function doPost(e) {

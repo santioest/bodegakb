@@ -171,6 +171,7 @@ b.locv.big{display:inline-block;padding:3px 8px;border-radius:7px;font-size:14px
 .status:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
 .status.gone{background:var(--badbg);color:var(--bad)}
 .status.ok{background:var(--okbg);color:var(--ok)}.status.out{background:var(--warnbg);color:var(--warn)}
+.syncdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle;background:#9aa3ad}.syncdot.off{display:none}.syncdot.ok{background:#2fa36b}.syncdot.busy{background:#d2ad5f}.syncdot.bad{background:#d9534f}
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;transition:.22s;z-index:40;pointer-events:none;max-width:90vw;box-shadow:0 8px 24px #0003}
 .toast.on{opacity:1;transform:translateX(-50%)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -262,7 +263,7 @@ svg.ci{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none
     <div class="logo"><span>KB</span></div>
     <div class="brand"><small>COLEGIO KB · CATÁLOGO DIGITAL</small><b>Bodega de Primaria</b></div>
     <button class="iconbtn" id="btnQr" data-go="qr" aria-label="Etiquetas QR"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg><span>Etiquetas QR</span></button>
-    <button class="iconbtn" id="btnData" aria-label="Respaldo y exportación"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Respaldo</span></button>
+    <button class="iconbtn" id="btnData" aria-label="Respaldo y exportación"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Respaldo</span><i id="syncDot" class="syncdot off"></i></button>
   </div>
   <div class="stats" id="stats"></div>
   <nav class="tabs" id="tabs">
@@ -2749,7 +2750,7 @@ function load(){
   if(!s.migrated){ migrateOld(s); s.migrated = true; }
   return s;
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("No se pudo guardar en este dispositivo"); } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("No se pudo guardar en este dispositivo"); } syncSoon(); }
 function migrateOld(s){
   // Datos capturados con el catálogo anterior (clave bodega-kb-mov-<fila>)
   DATA.forEach(x=>{
@@ -3013,8 +3014,8 @@ function sheetAction(act, el){
     S.me=entrega;
     const c = cnd?cnd.dataset.v:"";
     S.moves.push(mkMove(id,"devolucion",{fecha,entrega,completo:comp.dataset.v,cond:c,obs:val("fObs")}));
-    if(c) S.cond[id]={v:c,at:fecha};
-    else if(comp.dataset.v==="no") S.cond[id]={v:"Incompleto",at:fecha};
+    if(c) S.cond[id]={v:c,at:fecha,ts:new Date().toISOString()};
+    else if(comp.dataset.v==="no") S.cond[id]={v:"Incompleto",at:fecha,ts:new Date().toISOString()};
     save(); mode=null; refresh(); toast("Devolución registrada");
   }
 }
@@ -3101,7 +3102,7 @@ function invCsv(){
     rows.push([fullCode(x),x.id,x.c,x.s,x.d,x.g,x.q==="="?x.d:x.q||"-",qtyNum(x)??"",adjSum(x.id)||"",notesOf(x.id).map(n=>`${n.at} ${n.autor?n.autor+": ":""}${n.texto}`).join(" | "),locOf(x),invOf(x),x.u,c.v||"",c.at||"",isRemoved(x.id)?"Dado de baja":out?"En préstamo":"En bodega",out?cur.persona:"",out?cur.fecha:""]);});
   return csv(rows);
 }
-function merge(inc){
+function merge(inc,fromSync){
   if(!inc||!Array.isArray(inc.moves)) throw new Error("Archivo no válido");
   let added=0;
   const ids=new Set(S.added.map(x=>x.id));
@@ -3118,8 +3119,8 @@ function merge(inc){
     if(have[m.mid]){ if(m.void && !have[m.mid].void){ have[m.mid].void=true; } }
     else { S.moves.push(m); added++; }
   });
-  Object.entries(inc.cond||{}).forEach(([id,c])=>{ if(BY_ID[id] && c && (!S.cond[id] || (c.at||"")>(S.cond[id].at||""))) S.cond[id]=c; });
-  save(); return added;
+  Object.entries(inc.cond||{}).forEach(([id,c])=>{ if(BY_ID[id] && c && (!S.cond[id] || (c.ts||c.at||"")>(S.cond[id].ts||S.cond[id].at||""))) S.cond[id]=c; });
+  if(!fromSync) save(); return added;
 }
 function newSheet(c){
   openId=null; mode=null;
@@ -3157,7 +3158,13 @@ function dataSheet(){
   const nC = Object.keys(S.cond).length;
   $("#sheet").innerHTML = `<div class="shead" style="--cbg:#eef1f5"><span class="big">💾</span><div><h3>Respaldo y exportación</h3><div class="small">${S.moves.length} movimientos · ${nC} materiales con condición revisada</div></div><button class="close" data-do="close" aria-label="Cerrar">×</button></div>
   <div class="sbody">
-    <div class="sec"><div class="note">Los préstamos se guardan <b>en este dispositivo</b>. Para no perderlos, descarga un respaldo de vez en cuando. Si se registran préstamos en otro iPad, importa su respaldo aquí: se juntan sin borrar ni duplicar nada.</div></div>
+    <div class="sec"><h4>Sincronización entre iPads</h4>
+      <div class="note" style="margin-bottom:10px">Con la sincronización, los préstamos, devoluciones, bajas, materiales agregados y comentarios se guardan en una hoja de Google y todos los iPads los ven. Sin internet se sigue usando igual y se sube al reconectar.</div>
+      <div class="small" id="syncState" style="font-weight:600;margin-bottom:8px"></div>
+      <label class="f" for="syClave">Clave del personal</label><input class="f-in" id="syClave" type="password" autocomplete="off" value="${esc(syncCfg().clave||"")}" placeholder="La clave que te dio la coordinación" style="max-width:320px">
+      <details style="margin-top:8px"><summary class="small">Dirección de la hoja (avanzado)</summary><input class="f-in" id="syUrl" value="${esc(syncCfg().url||"")}" placeholder="${esc(DEFAULT_SYNC||"https://script.google.com/macros/s/…/exec")}"></details>
+      <div class="btns" style="margin-top:10px"><button class="btn" data-x="syncSave">Conectar y sincronizar</button>${syncOn()?`<button class="btn ghost" data-x="syncOff">Desconectar este iPad</button>`:""}</div></div>
+    <div class="sec"><div class="note">${syncOn()?"Además de la hoja, puedes descargar un respaldo de este iPad cuando quieras.":"Mientras no esté conectada la sincronización, los préstamos se guardan <b>en este dispositivo</b>. Descarga un respaldo de vez en cuando. Si se registran préstamos en otro iPad, importa su respaldo aquí: se juntan sin borrar ni duplicar nada."}</div></div>
     <div class="sec"><h4>Respaldo</h4><div class="btns">
       <button class="btn" data-x="backup">Descargar respaldo</button>
       <label class="btn ghost" style="display:inline-block">Importar respaldo<input type="file" id="impFile" accept=".json,application/json" style="display:none"></label></div></div>
@@ -3167,7 +3174,78 @@ function dataSheet(){
       <button class="btn ghost" data-x="hist">Historial de préstamos (CSV)</button></div></div>
   </div>`;
   $("#veil").classList.add("on"); document.body.style.overflow="hidden";
+  syncPaint();
 }
+
+/* ---------- sincronización con Google Sheets ---------- */
+const DEFAULT_SYNC = "";   // URL /exec del Apps Script (se llena al publicar)
+const SY = {busy:false, last:null, err:"", t:null};
+function syncCfg(){ S.sync = S.sync || {}; return S.sync; }
+function syncUrl(){ return (syncCfg().url || DEFAULT_SYNC || "").trim(); }
+function syncOn(){ return !!(syncUrl() && syncCfg().clave); }
+function records(){
+  const r={};
+  S.moves.forEach(m=>{ if(m.mid) r["move:"+m.mid]=["move",m]; });
+  S.adj.forEach(a=>{ if(a.aid) r["adj:"+a.aid]=["adj",a]; });
+  S.notes.forEach(n=>{ if(n.nid) r["note:"+n.nid]=["note",n]; });
+  Object.entries(S.cond).forEach(([id,c])=>{ r["cond:"+id]=["cond",Object.assign({id:+id},c)]; });
+  Object.entries(S.removed).forEach(([id,x])=>{ r["removed:"+id]=["removed",Object.assign({id:+id},x)]; });
+  S.added.forEach(x=>{ r["added:"+x.id]=["added",x]; });
+  return r;
+}
+function fromRecords(recs){
+  const b={moves:[],adj:[],notes:[],added:[],removed:{},cond:{}};
+  (recs||[]).forEach(o=>{ const r=o&&o.rec; if(!r) return;
+    if(o.kind==="move") b.moves.push(r); else if(o.kind==="adj") b.adj.push(r); else if(o.kind==="note") b.notes.push(r);
+    else if(o.kind==="added") b.added.push(r);
+    else if(o.kind==="cond"||o.kind==="removed"){ const v=Object.assign({},r); delete v.id; b[o.kind][r.id]=v; } });
+  return b;
+}
+function syncSoon(ms){ if(!syncOn()) return; clearTimeout(SY.t); SY.t=setTimeout(sync, ms==null?1500:ms); }
+async function sync(manual){
+  if(!syncOn()){ if(manual) toast("Falta la dirección o la clave de sincronización"); return; }
+  if(SY.busy){ syncSoon(); return; }
+  if(!navigator.onLine){ SY.err="Sin internet: se sube cuando vuelva la conexión"; syncPaint(); return; }
+  SY.busy=true; syncPaint();
+  const cfg=syncCfg(), url=syncUrl();
+  try{
+    const g=await fetch(url+(url.includes("?")?"&":"?")+"clave="+encodeURIComponent(cfg.clave)+"&_="+Date.now(),{cache:"no-store"});
+    const d=await g.json();
+    if(!d.ok) throw new Error(d.error==="clave"?"La clave no es correcta":"Error del servidor");
+    const before=JSON.stringify([S.moves,S.adj,S.notes,S.added,S.removed,S.cond]);
+    const inc=fromRecords(d.recs);
+    // lo que ya está en la hoja no se vuelve a subir
+    const sent=cfg.sent||{}; (d.recs||[]).forEach(o=>{ if(o&&o.k) sent[o.k]=JSON.stringify(o.rec); });
+    merge(inc, true);
+    const recs=[]; Object.entries(records()).forEach(([k,[kind,rec]])=>{ const s=JSON.stringify(rec); if(sent[k]!==s) recs.push({k,kind,rec}); });
+    for(let i=0;i<recs.length;i+=200){
+      const chunk=recs.slice(i,i+200);
+      const p=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({clave:cfg.clave,dispositivo:S.me||cfg.disp||"",recs:chunk})});
+      const pd=await p.json(); if(!pd.ok) throw new Error(pd.error==="clave"?"La clave no es correcta":"No se pudo guardar en la hoja");
+      chunk.forEach(o=>sent[o.k]=JSON.stringify(o.rec));
+    }
+    cfg.sent=sent; SY.last=new Date(); SY.err="";
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    if(JSON.stringify([S.moves,S.adj,S.notes,S.added,S.removed,S.cond])!==before){ rebuild(); refresh(); if(openId!=null && !mode && $("#veil").classList.contains("on")) openSheet(openId); }
+    if(manual) toast(recs.length?`Sincronizado · se subieron ${recs.length} cambios`:"Sincronizado");
+  }catch(e){ SY.err=e.message&&!/fetch|network|json/i.test(e.message)?e.message:"No se pudo conectar con la hoja"; if(manual) toast(SY.err); }
+  finally{ SY.busy=false; syncPaint(); }
+}
+function syncText(){
+  if(!syncUrl()) return "Sin conectar: los préstamos se guardan solo en este iPad.";
+  if(!syncCfg().clave) return "Falta escribir la clave para conectar este iPad.";
+  if(SY.busy) return "Sincronizando…";
+  if(SY.err) return "⚠️ "+SY.err;
+  if(SY.last) return "Conectado · última sincronización "+SY.last.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+  return "Conectado · esperando la primera sincronización";
+}
+function syncPaint(){
+  const s=$("#syncState"); if(s) s.textContent=syncText();
+  const d=$("#syncDot"); if(d){ d.className="syncdot "+(!syncOn()?"off":SY.err?"bad":SY.busy?"busy":"ok"); d.title=syncText(); }
+}
+setInterval(()=>{ if(!document.hidden) syncSoon(0); }, 30000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) syncSoon(0); });
+window.addEventListener("online",()=>syncSoon(0));
 
 /* ---------- códigos QR ---------- */
 const DEFAULT_BASE = "https://santioest.github.io/bodegakb/";
@@ -3242,10 +3320,12 @@ document.addEventListener("click",e=>{
   if(t.closest("#segAvail")){ avail=t.dataset.a; document.querySelectorAll("#segAvail button").forEach(b=>b.classList.toggle("on",b===t)); return drawGrid(); }
   if(t.dataset.devnow){ return openSheet(+t.dataset.devnow,"devolucion"); }
   if(t.dataset.do) return sheetAction(t.dataset.do,t);
-  if(t.dataset.cond){ S.cond[openId]={v:t.dataset.cond,at:today()}; save(); refresh(); return toast("Condición guardada"); }
+  if(t.dataset.cond){ S.cond[openId]={v:t.dataset.cond,at:today(),ts:new Date().toISOString()}; save(); refresh(); return toast("Condición guardada"); }
   if(t.dataset.void){ const m=S.moves.find(m=>m.mid===t.dataset.void); if(m && window.confirm("¿Anular este movimiento? Seguirá visible en el historial como anulado.")){ m.void=true; save(); refresh(); } return; }
   if(t.dataset.x){
     const d=today();
+    if(t.dataset.x==="syncSave"){ const c=syncCfg(); c.clave=val("syClave"); let u=($("#syUrl")||{}).value||""; u=u.trim(); if(u && !/^https?:\/\//i.test(u)) return toast("La dirección debe empezar con https://"); if(u!==(c.url||"")){ c.url=u; c.sent={}; } if(!syncUrl()) return toast("Falta la dirección de la hoja"); if(!c.clave) return toast("Escribe la clave"); SY.err=""; save(); dataSheet(); return sync(true); }
+    if(t.dataset.x==="syncOff"){ if(window.confirm("¿Desconectar este iPad de la hoja? Lo que ya se guardó en la hoja no se borra.")){ S.sync={}; SY.err=""; SY.last=null; save(); dataSheet(); syncPaint(); } return; }
     if(t.dataset.x==="backup") download(`BodegaKB_respaldo_${d}.json`, JSON.stringify({app:"bodegaKB",version:2,exported:new Date().toISOString(),moves:S.moves,cond:S.cond,added:S.added,removed:S.removed,adj:S.adj,notes:S.notes},null,1),"application/json");
     if(t.dataset.x==="inv") download(`BodegaKB_inventario_${d}.csv`, invCsv(),"text/csv;charset=utf-8");
     if(t.dataset.x==="hist") download(`BodegaKB_historial_${d}.csv`, histCsv(),"text/csv;charset=utf-8");
@@ -3289,7 +3369,7 @@ $("#oLend").addEventListener("click",()=>{
 $("#oClear").addEventListener("click",()=>{ S.order=[]; save(); refresh(); });
 window.addEventListener("storage",e=>{ if(e.key===KEY){ S=load(); refresh(); } });
 
-drawChips(); refresh(); openFromHash();
+drawChips(); refresh(); openFromHash(); syncPaint(); syncSoon(300);
 </script>
 </body>
 </html>

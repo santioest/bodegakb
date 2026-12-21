@@ -1,0 +1,3065 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bodega KB">
+<meta name="theme-color" content="#142b4a">
+<title>Catálogo digital Bodega KB · Primaria</title>
+<style>
+:root{--navy:#10233f;--navy2:#1c3a63;--gold:#d2ad5f;--gold2:#f3e4c0;--bg:#f5f3ee;--card:#fff;--ink:#1d2a3a;--muted:#6b7480;--line:#e7e3da;--ok:#2c7a4b;--okbg:#e4f3e9;--warn:#a6610f;--warnbg:#fdefd9;--bad:#b33a3a;--badbg:#fbe7e7;--r:18px;--sh:0 1px 2px #10233f0d,0 6px 20px #10233f0f;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+/* encabezado */
+.hero{background:radial-gradient(120% 140% at 100% 0%,#2a4f80 0%,transparent 55%),linear-gradient(160deg,#10233f,#163056);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 24px 0;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:38px solid #d2ad5f14;pointer-events:none}
+.top{display:flex;align-items:center;gap:14px;max-width:1240px;margin:auto;position:relative;z-index:1}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#e2c27c,#c49a45);display:grid;place-items:center;flex:none;box-shadow:0 4px 14px #0004,inset 0 1px 0 #fff6}
+.logo span{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--navy);letter-spacing:.5px}
+.brand{flex:1;min-width:0}
+.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:1.6px;font-weight:700}
+.brand b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.15}
+.iconbtn{display:flex;align-items:center;gap:7px;background:#ffffff14;border:1px solid #ffffff2e;color:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;backdrop-filter:blur(6px)}
+.stats{max-width:1240px;margin:18px auto 0;display:flex;gap:10px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}
+.stats::-webkit-scrollbar{display:none}
+.stats div{flex:none;background:#ffffff10;border:1px solid #ffffff1f;border-radius:14px;padding:9px 16px;min-width:110px}
+.stats b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.stats span{font-size:12px;color:#c8d4e4}
+nav.tabs{display:flex;gap:6px;max-width:1240px;margin:16px auto 0;position:relative;z-index:1}
+.tab{display:flex;align-items:center;gap:8px;background:none;border:0;color:#c8d4e4;padding:12px 16px 13px;border-radius:14px 14px 0 0;font-weight:600;font-size:14.5px;white-space:nowrap}
+.tab i{font-style:normal;font-size:16px}
+.tab.on{background:var(--bg);color:var(--navy)}
+.tab .n{min-width:22px;padding:0 7px;border-radius:11px;background:#ffffff26;font-size:12px;line-height:22px;text-align:center;font-weight:700}
+.tab.on .n{background:var(--navy);color:#fff}
+main{max-width:1240px;margin:auto;padding:22px 24px 60px}
+.view{display:none}.view.on{display:block;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}}
+/* buscador */
+.toolbar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,#f5f3ee00);padding:10px 0 6px;margin-top:-10px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px 15px 48px;font-size:16px;box-shadow:var(--sh);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #d2ad5f33}
+.search:before{content:"";position:absolute;left:18px;top:50%;width:14px;height:14px;border:2.2px solid #8b8f96;border-radius:50%;transform:translateY(-62%)}
+.search:after{content:"";position:absolute;left:32px;top:58%;width:7px;height:2.2px;background:#8b8f96;border-radius:2px;transform:rotate(45deg)}
+.seg{display:flex;background:#ebe7de;border-radius:16px;padding:4px}
+.seg button{border:0;background:none;padding:10px 15px;border-radius:12px;font-size:14px;color:#5e6670;font-weight:600}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px #0001}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px 7px 7px;font-size:14px;font-weight:600;color:#3a4552;transition:.15s}
+.chip i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--cbg,#eef1f5)}
+.chip em{font-style:normal;color:#9a9fa6;font-weight:500;font-size:12px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.on em{color:#c8d4e4}
+/* portada */
+.sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 12px;flex-wrap:wrap}
+.sectitle h2,.banner h2,h2{font-family:var(--serif);color:var(--navy);font-size:24px;margin:0;font-weight:700}
+.sectitle span{color:var(--muted);font-size:13.5px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:26px}
+.tile{position:relative;overflow:hidden;text-align:left;border:0;background:var(--cbg);border-radius:var(--r);padding:16px 16px 14px;min-height:122px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;transition:transform .15s,box-shadow .15s}
+.tile:active{transform:scale(.97)}
+@media(hover:hover){.tile:hover{box-shadow:var(--sh);transform:translateY(-2px)}}
+.tile .ti{position:absolute;top:12px;left:14px;width:46px;height:46px;border-radius:14px;background:#ffffffb8;display:grid;place-items:center;font-size:25px}
+.tile:after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:var(--cfg);opacity:.08}
+.tile b{color:var(--cfg);font-size:15px;line-height:1.2;filter:brightness(.8)}
+.tile em{font-style:normal;color:var(--cfg);opacity:.75;font-size:12.5px;font-weight:600}
+.banner{display:flex;align-items:center;gap:16px;background:var(--cbg);border-radius:var(--r);padding:16px 18px;margin:12px 0 4px}
+.banner .bi{width:58px;height:58px;border-radius:16px;background:#ffffffb8;display:grid;place-items:center;font-size:31px;flex:none}
+.banner small{color:var(--cfg);font-size:11px;letter-spacing:1.4px;font-weight:700}
+.banner h2{color:var(--cfg);filter:brightness(.75)}
+.banner div{flex:1}
+.tile.back{min-height:0;padding:10px 14px;background:#ffffffc8;color:var(--navy);font-weight:700;font-size:14px;border-radius:12px;flex:none}
+.tile.back:after{display:none}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13.5px;margin:14px 2px 12px;gap:10px;flex-wrap:wrap;font-weight:600}
+/* fichas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);cursor:pointer;transition:transform .15s,box-shadow .15s;border:1px solid #10233f0a}
+.card:active{transform:scale(.985)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px #10233f12,0 14px 32px #10233f1c}}
+.card.is-out{background:linear-gradient(#fff,#fffaf1)}
+.thumb{height:108px;background:radial-gradient(circle at 20% 120%,#ffffff99 0 30%,transparent 31%),radial-gradient(circle at 105% -10%,#ffffff80 0 22%,transparent 23%),var(--cbg);display:flex;align-items:center;justify-content:center;position:relative}
+.thumb .em{width:62px;height:62px;border-radius:20px;background:#ffffffd0;display:grid;place-items:center;font-size:32px;box-shadow:0 3px 10px #10233f12}
+.thumb small{position:absolute;left:12px;bottom:8px;font-size:10px;letter-spacing:.8px;color:var(--cfg);opacity:.6;font-weight:700;text-transform:uppercase}
+.badge{position:absolute;top:10px;right:10px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff;box-shadow:0 1px 4px #0002}
+.badge.out{background:var(--warnbg);color:var(--warn)}
+.badge.inc{background:var(--badbg);color:var(--bad)}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.cbody{padding:14px 15px 14px;display:flex;flex-direction:column;flex:1;gap:5px}
+.cat{font-size:10.5px;font-weight:800;letter-spacing:1px;color:var(--cfg,#5b6876);text-transform:uppercase}
+.card h3{margin:0;font-size:16px;line-height:1.3;color:var(--navy);font-weight:700}
+.set{font-size:12.5px;color:var(--muted)}
+.set:before{content:"Conjunto · ";color:#a2a7ad}
+.who{font-size:12.5px;color:var(--warn);background:var(--warnbg);padding:5px 9px;border-radius:8px;margin-top:2px}
+.small{font-size:12.5px;color:var(--muted)}
+.cfoot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.facts{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.facts span{font-size:11.5px;font-weight:600;color:#5b6470;background:#f3f1ec;border-radius:7px;padding:4px 8px;white-space:nowrap}
+.add{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;font-weight:600;color:var(--navy);display:grid;place-items:center;line-height:1;transition:.15s}
+.add.in{background:var(--gold);border-color:var(--gold);color:var(--navy);font-size:17px}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);background:#fff;border-radius:var(--r);box-shadow:var(--sh)}
+.panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.panel+.panel{margin-top:14px}
+.lead{color:var(--muted);margin:6px 0 18px;font-size:14.5px;max-width:720px}
+.list .row{display:flex;gap:14px;align-items:center;padding:13px 2px;border-bottom:1px solid #f0ede6}
+.list .row:last-child{border-bottom:0}
+.dot{width:46px;height:46px;border-radius:14px;background:var(--cbg);display:grid;place-items:center;font-size:22px;flex:none}
+.grow{flex:1;min-width:0}
+.grow b{display:block;color:var(--navy);font-size:15px}
+.grow .small b{display:inline;font-size:inherit}
+.btn{border:0;border-radius:13px;padding:13px 18px;font-weight:700;font-size:14.5px;background:var(--navy);color:#fff;box-shadow:0 2px 6px #10233f26}
+.btn.gold{background:linear-gradient(145deg,#e2c27c,#c99f4a);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #efcaca;box-shadow:none}
+.btn.sm{padding:9px 13px;font-size:13px;border-radius:11px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+label.f{display:block;font-size:12.5px;font-weight:700;color:#4a5562;margin:14px 0 6px}
+.f-in,select.f-in,textarea.f-in{width:100%;border:1px solid #dcd7cc;border-radius:12px;padding:12px 13px;font-size:16px;background:#fdfcf9;outline:none;-webkit-appearance:none}
+.f-in:focus{border-color:var(--gold);box-shadow:0 0 0 4px #d2ad5f2e;background:#fff}
+textarea.f-in{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef1f5;color:#4a5866}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.out{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.late{color:var(--bad);font-weight:700}
+/* ficha detalle */
+.veil{position:fixed;inset:0;background:#0d1b2f8c;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.veil.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:up .22s cubic-bezier(.2,.8,.3,1);box-shadow:0 20px 60px #0004}
+@media(min-width:760px){.veil{align-items:center}.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:.3}}
+.shead{background:radial-gradient(circle at 100% 0%,#ffffff90 0 25%,transparent 26%),var(--cbg);padding:22px 22px;display:flex;gap:16px;align-items:center;position:sticky;top:0;z-index:2}
+.shead .big{width:64px;height:64px;border-radius:18px;background:#ffffffc8;display:grid;place-items:center;font-size:34px;flex:none}
+.shead h3{margin:3px 0 0;color:var(--navy);font-family:var(--serif);font-size:22px;line-height:1.2}
+.close{margin-left:auto;align-self:flex-start;border:0;background:#ffffffc8;border-radius:50%;width:38px;height:38px;font-size:22px;line-height:1;color:var(--navy);flex:none}
+.sbody{padding:6px 22px}
+.sec{padding:16px 0;border-bottom:1px solid #f0ede6}
+.sec:last-child{border-bottom:0}
+.sec h4{margin:0 0 10px;font-size:11.5px;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:14.5px}
+dt{color:var(--muted)}dd{margin:0}
+.pending{color:#a2a7ad;font-style:italic}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;color:#3a4552}
+.opt.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.mv{font-size:13.5px;padding:11px 13px;border-radius:12px;background:#f8f6f1;margin-bottom:8px;border-left:3px solid var(--gold)}
+.mv.void{opacity:.55;text-decoration:line-through}
+.mv b{color:var(--navy)}
+.status{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:14px;font-weight:700;margin-bottom:12px}
+.status:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.status.ok{background:var(--okbg);color:var(--ok)}.status.out{background:var(--warnbg);color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;transition:.22s;z-index:40;pointer-events:none;max-width:90vw;box-shadow:0 8px 24px #0003}
+.toast.on{opacity:1;transform:translateX(-50%)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #f0ede6;vertical-align:top}
+th{font-size:11px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;background:#fff}
+.tablewrap{overflow-x:auto}
+.note{background:#fbf5e6;border:1px solid #eedfba;color:#6b5528;padding:12px 14px;border-radius:13px;font-size:13.5px;line-height:1.5}
+footer{color:#9a9fa6;font-size:12px;text-align:center;padding:4px 24px 34px;max-width:900px;margin:auto}
+/* iPad y celular: barra de pestañas abajo, como app */
+@media(max-width:1100px){
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;z-index:25;background:#ffffffeb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #10233f14;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0}
+  .tab{flex:1;flex-direction:column;gap:2px;padding:6px 4px;border-radius:12px;color:#7d848c;font-size:11.5px;position:relative;max-width:180px}
+  .tab i{font-size:22px;filter:grayscale(1);opacity:.65}
+  .tab.on{background:none;color:var(--navy)}
+  .tab.on i{filter:none;opacity:1}
+  .tab .n{position:absolute;top:0;left:calc(50% + 6px);min-width:19px;line-height:19px;font-size:11px;padding:0 5px;background:var(--bad);color:#fff}
+  .tab.on .n{background:var(--bad)}
+  .tab .n:empty,.tab .n.zero{display:none}
+  .hero{padding-bottom:20px}
+  main{padding-bottom:110px}
+  footer{padding-bottom:100px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){
+  .hero{padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
+  .brand b{font-size:21px}.logo{width:42px;height:42px}
+  .iconbtn span{display:none}
+  .stats div{min-width:92px;padding:8px 12px}.stats b{font-size:19px}
+  main{padding:16px 14px 110px}
+  .grid{grid-template-columns:1fr 1fr;gap:11px}
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .tile{min-height:128px;padding:12px 13px}.tile .ti{width:38px;height:38px;font-size:21px;border-radius:12px;top:11px;left:12px}.tile b{font-size:14px}
+  .thumb{height:84px}.thumb .em{width:50px;height:50px;font-size:26px;border-radius:16px}
+  .card h3{font-size:14.5px}.cbody{padding:12px}
+  .facts span:last-child{display:none}
+  .two{grid-template-columns:1fr}
+  .seg{width:100%}.seg button{flex:1;padding:9px 6px;font-size:13.5px}
+  .sectitle h2,.banner h2,h2{font-size:21px}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
+
+.qrbox{display:flex;gap:16px;align-items:center}
+.qrbox .qr{width:132px;height:132px;flex:none;border-radius:10px;border:1px solid var(--line)}
+.qrctl{display:grid;grid-template-columns:2fr 1fr 1fr 110px;gap:12px;align-items:end}
+.labels{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:14px}
+.labels.sm{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.label{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px dashed #cfc8b8;border-radius:12px;padding:10px;break-inside:avoid;page-break-inside:avoid}
+.label .qr{width:110px;height:110px;flex:none}
+.labels.sm .label .qr{width:78px;height:78px}
+.ltxt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lcat{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:var(--cfg);text-transform:uppercase}
+.ltxt b{font-size:14.5px;color:var(--navy);line-height:1.25}
+.labels.sm .ltxt b{font-size:12.5px}
+.lref{font-size:12px;color:#4a5562}.lref i{color:#9a9fa6}
+.lid{font-size:10px;color:#9a9fa6;letter-spacing:.3px}
+@media(max-width:700px){.qrctl{grid-template-columns:1fr 1fr}.qrctl>div:first-child{grid-column:1/-1}}
+@media print{
+  @page{margin:10mm}
+  body{background:#fff}
+  .hero,nav.tabs,footer,.toast,.veil,.noprint{display:none!important}
+  main{padding:0;max-width:none}
+  .view{display:none!important}#v-qr{display:block!important}
+  .labels{grid-template-columns:repeat(2,1fr)!important;gap:4mm;margin:0}
+  .labels.sm{grid-template-columns:repeat(3,1fr)!important}
+  .label{border:1px dashed #999;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top">
+    <div class="logo"><span>KB</span></div>
+    <div class="brand"><small>COLEGIO KB · CATÁLOGO DIGITAL</small><b>Bodega de Primaria</b></div>
+    <button class="iconbtn" id="btnQr" data-go="qr" aria-label="Etiquetas QR"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg><span>Etiquetas QR</span></button>
+    <button class="iconbtn" id="btnData" aria-label="Respaldo y exportación"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Respaldo</span></button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-v="cat"><i>📚</i><span>Catálogo</span></button>
+    <button class="tab" data-v="loans"><i>⏳</i><span>En préstamo</span><b class="n" id="nLoans">0</b></button>
+    <button class="tab" data-v="order"><i>🧺</i><span>Mi pedido</span><b class="n" id="nOrder">0</b></button>
+    <button class="tab" data-v="hist"><i>🗂️</i><span>Historial</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- CATÁLOGO -->
+  <section class="view on" id="v-cat">
+    <div class="toolbar">
+      <div class="searchrow">
+        <div class="search"><input id="q" type="search" placeholder="Buscar material, conjunto o estante…" autocomplete="off"></div>
+        <div class="seg" id="segAvail">
+          <button data-a="all" class="on">Todos</button>
+          <button data-a="in">Disponibles</button>
+          <button data-a="out">Prestados</button>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="home"></div>
+    <div id="catHead"></div>
+    <div class="meta"><span id="count"></span><span id="catNote"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- PRÉSTAMOS ACTIVOS -->
+  <section class="view" id="v-loans">
+    <h2>Materiales en préstamo</h2>
+    <p class="lead">Lo que está fuera de la bodega ahora mismo, del préstamo más antiguo al más reciente. Toca un material para registrar su devolución.</p>
+    <div class="panel list" id="loanList"></div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section class="view" id="v-order">
+    <h2>Mi pedido</h2>
+    <p class="lead">Junta los materiales que necesitas con el botón <b>+ Pedido</b> de cada ficha. Después compártelo con la encargada de la bodega, o regístralo como préstamo si estás en el iPad de la bodega.</p>
+    <div class="panel list" id="orderList"></div>
+    <div class="panel" id="orderForm">
+      <div class="two">
+        <div><label class="f" for="oWho">Maestra que lo pide</label><input class="f-in" id="oWho" placeholder="Nombre"></div>
+        <div><label class="f" for="oWhen">¿Para cuándo lo necesitas?</label><input class="f-in" id="oWhen" type="date"></div>
+      </div>
+      <label class="f" for="oObs">Comentarios (grupo, actividad…)</label>
+      <textarea class="f-in" id="oObs" placeholder="Opcional"></textarea>
+      <div class="btns" style="margin-top:14px">
+        <button class="btn gold" id="oShare">Compartir pedido</button>
+        <button class="btn" id="oLend">Registrar como préstamo</button>
+        <button class="btn ghost" id="oClear">Vaciar pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETIQUETAS QR -->
+  <section class="view" id="v-qr">
+    <div class="noprint">
+      <h2>Etiquetas QR</h2>
+      <p class="lead">Cada etiqueta lleva un código que abre la ficha del material: qué es, su referencia en la bodega y el botón para pedirlo. Imprímelas, recórtalas y pégalas en la caja o el estante.</p>
+      <div class="panel">
+        <div class="qrctl">
+          <div><label class="f" for="qrBase">Dirección web del catálogo</label><input class="f-in" id="qrBase" type="url" inputmode="url" placeholder="https://…/Catalogo_Bodega_KB.html"></div>
+          <div><label class="f" for="qrCat">Categoría</label><select class="f-in" id="qrCat"></select></div>
+          <div><label class="f" for="qrRef">Referencia / estante</label><select class="f-in" id="qrRef"></select></div>
+          <div><label class="f" for="qrSize">Tamaño</label><select class="f-in" id="qrSize"><option value="md">Mediana</option><option value="sm">Chica</option></select></div>
+        </div>
+        <div class="small" id="qrAuto" style="margin-top:8px"></div>
+        <div class="note" style="margin-top:12px">La referencia impresa es la del inventario original y todavía no está validada en la bodega. Si al validar cambia, vuelve a imprimir la etiqueta de ese estante.</div>
+        <div class="meta" style="margin-bottom:0"><span><span id="qrCount"></span> <span id="qrOnlyNote"></span></span><button class="btn gold" id="qrPrint">Imprimir etiquetas</button></div>
+      </div>
+    </div>
+    <div class="labels md" id="qrLabels"></div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section class="view" id="v-hist">
+    <h2>Historial de movimientos</h2>
+    <p class="lead">Cada salida y devolución queda registrada; nada se sobrescribe. Un movimiento capturado por error se anula, pero sigue visible.</p>
+    <div class="btns" style="margin-bottom:14px"><button class="btn sm ghost" id="hCsv">Descargar historial (Excel / CSV)</button></div>
+    <div class="panel tablewrap" id="histTable"></div>
+  </section>
+</main>
+
+<footer>Datos del Excel maestro “Bodega_KB_Primaria_Catalogo_Maestro_Clasificacion_1” (fuente: Inventarios 2026, hoja _BODEGA PRIMARIA). Fotos, ubicación física validada, sugerencias pedagógicas y edades: pendientes.</footer>
+
+<div class="veil" id="veil"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* qrcode-generator 1.4.4 · Kazuhiko Arase · MIT License */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+const DATA = [{"id":5,"c":"Material de manualidades","s":"","q":"","d":"TELAS DE BRILLITOS","g":"","u":"ESTANTE A) 1"},{"id":6,"c":"Teatro","s":"","q":"","d":"TITERES NIÑOS, TITERES","g":"","u":"ESTANTE A) 1"},{"id":7,"c":"Eventos","s":"","q":"","d":"DECORACION DE LUNA","g":"","u":"ESTANTE A) 1"},{"id":9,"c":"Artes","s":"","q":"=","d":"SELLOS DE FIGURAS Y ANIMALES","g":"","u":"ESTANTE A) 2"},{"id":10,"c":"Artes","s":"","q":"1","d":"SELLO DE PATO","g":"","u":"ESTANTE A) 2"},{"id":11,"c":"Artes","s":"","q":"1","d":"SELLO DE PAJARO","g":"","u":"ESTANTE A) 2"},{"id":12,"c":"Artes","s":"","q":"1","d":"SELLO DE MARIPOSA","g":"","u":"ESTANTE A) 2"},{"id":13,"c":"Artes","s":"","q":"1","d":"SELLO DE COTORRO","g":"","u":"ESTANTE A) 2"},{"id":14,"c":"Artes","s":"","q":"1","d":"JUEGO DE SELLO BEN 10","g":"","u":"ESTANTE A) 2"},{"id":15,"c":"Artes","s":"","q":"2","d":"JUEGOS DE SELLOS DIF FIGURAS","g":"","u":"ESTANTE A) 2"},{"id":16,"c":"Material de manualidades","s":"","q":"6","d":"MOLDES DE FRUTAS","g":"","u":"ESTANTE A) 2"},{"id":18,"c":"Material de manualidades","s":"","q":"29","d":"BOLITAS UNICEL MINI MINI","g":"BOLITAS UNICEL","u":"ESTANTE A) 2"},{"id":19,"c":"Material de manualidades","s":"","q":"30","d":"MINI","g":"BOLITAS UNICEL","u":"ESTANTE A) 2"},{"id":20,"c":"Material de manualidades","s":"","q":"11","d":"CHICAS","g":"BOLITAS UNICEL","u":"ESTANTE A) 2"},{"id":21,"c":"Material de manualidades","s":"","q":"11","d":"MEDIANAS","g":"BOLITAS UNICEL","u":"ESTANTE A) 2"},{"id":22,"c":"Material de manualidades","s":"","q":"8","d":"GRANDE","g":"BOLITAS UNICEL","u":"ESTANTE A) 2"},{"id":23,"c":"Material de manualidades","s":"","q":"7","d":"MITADES DE BOLITAS UNICEL","g":"BOLITAS UNICEL","u":"ESTANTE A) 2"},{"id":24,"c":"Material de manualidades","s":"","q":"=","d":"68 RECIPIENTES PEQUEÑOS","g":"BOLITAS UNICEL","u":"ESTANTE A) 2"},{"id":26,"c":"Material de manualidades","s":"","q":"80","d":"POPOTES","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":27,"c":"Material de manualidades","s":"","q":"4","d":"PALITOS DE MADERA","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":28,"c":"Material de manualidades","s":"","q":"=","d":"97 MOLDES DE PLASTICO","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":29,"c":"Material de manualidades","s":"","q":"=","d":"CASCABELES, ESTRELLA, CONCHAS DE MAR","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":30,"c":"Material de manualidades","s":"","q":"65","d":"CASCABELES","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":31,"c":"Material de manualidades","s":"","q":"105","d":"CASCABELES INDIVIDUALES","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":32,"c":"Material de manualidades","s":"","q":"19","d":"ESTRELLAS","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":33,"c":"Material de manualidades","s":"","q":"30","d":"CONCHAS DE MAR","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":34,"c":"Material de manualidades","s":"","q":"95","d":"SUJETACINTAS","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":35,"c":"Artes","s":"","q":"1","d":"LISTON DE LIGA MULTICOLOR BRILLANTE","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":36,"c":"Material de manualidades","s":"","q":"=","d":"FIBRAS, PLANTAS SINTETICAS, GUANTES","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":37,"c":"Material de manualidades","s":"","q":"3","d":"GUANTES","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":38,"c":"Material de manualidades","s":"","q":"1","d":"FLORES ROSAS","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":39,"c":"Material de manualidades","s":"","q":"2","d":"PASTO SINTETICO PEQUEÑOS","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":40,"c":"Material de manualidades","s":"","q":"2","d":"ENREDADERAS DE PLANTAS PEQUEÑAS","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":41,"c":"Material de manualidades","s":"","q":"6","d":"FIBRAS PARA LAVAR","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":42,"c":"Material de manualidades","s":"","q":"=","d":"PINZAS Y TENAZAS DE PLASTICO (16)","g":"POPOTES Y PALITOS DE MADERA","u":"ESTANTE A) 2"},{"id":44,"c":"Material de manualidades","s":"","q":"=","d":"161 PINZAS DE MADERO Y PLASTICO","g":"","u":"ESTANTE A) 3"},{"id":46,"c":"Material de manualidades","s":"","q":"2","d":"230 G BICARBONATO","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":47,"c":"Material de manualidades","s":"","q":"1","d":"220 G BICARBONATO","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":48,"c":"Material de manualidades","s":"","q":"0.25","d":"220 G BICARBONATO","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":49,"c":"Material de manualidades","s":"","q":"2","d":"200 G BICARBONATO","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":50,"c":"Material de manualidades","s":"","q":"4","d":"227 G BICARBONATO","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":51,"c":"Material de manualidades","s":"","q":"0.5","d":"200 G BICARBONATO","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":52,"c":"Material de manualidades","s":"","q":"0.5","d":"K BICARBONATO","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":53,"c":"Material de manualidades","s":"","q":"1","d":"250 ML VINAGRE","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":54,"c":"Material de manualidades","s":"","q":"1","d":"UN POCO MAS DE 300 ML GLICERINA","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":55,"c":"Material de manualidades","s":"","q":"=","d":"#19 (18 AROS DE COLORES)","g":"VINAGRE, BICARBONATO Y GLICERINA","u":"ESTANTE A) 3"},{"id":57,"c":"Material de manualidades","s":"","q":"85","d":"PLASTICOS VARIAS FORMAS","g":"AGUJETAS MATERIAL PLASTICO","u":"ESTANTE A) 3"},{"id":58,"c":"Material de manualidades","s":"","q":"14","d":"AGUJETAS","g":"AGUJETAS MATERIAL PLASTICO","u":"ESTANTE A) 3"},{"id":60,"c":"Pensamiento matemático","s":"","q":"56","d":"FIGURAS GEOMETRICAS","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":61,"c":"Pensamiento matemático","s":"","q":"=","d":"FRIJOLES, SAL Y PAPEL ALUMINIO","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":62,"c":"Pensamiento matemático","s":"","q":"3","d":"K MEZCLA DE FRIJOLES","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":63,"c":"Pensamiento matemático","s":"","q":"","d":"PALOMITAS","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":64,"c":"Pensamiento matemático","s":"","q":"","d":"SOPAS IMITACIÓN ARENA","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":65,"c":"Pensamiento matemático","s":"","q":"4","d":"K DE FRIJOL NEGRO","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":66,"c":"Pensamiento matemático","s":"","q":"1","d":"K FRIJOL BAYO","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":67,"c":"Pensamiento matemático","s":"","q":"0.75","d":"MAIZ","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":68,"c":"Pensamiento matemático","s":"","q":"0.75","d":"SAL","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":69,"c":"Pensamiento matemático","s":"","q":"2","d":"ROLLOS DE PAPEL ALUMINIO","g":"FIG GEOMETRICAS","u":"ESTANTE A) 3"},{"id":71,"c":"Material de manualidades","s":"","q":"10","d":"EMBUDOS","g":"COLADORES, PALAS, EMBUDOS, RASTRILLOS","u":"ESTANTE A) 3"},{"id":72,"c":"Material de manualidades","s":"","q":"8","d":"COLADORES","g":"COLADORES, PALAS, EMBUDOS, RASTRILLOS","u":"ESTANTE A) 3"},{"id":73,"c":"Material de manualidades","s":"","q":"6","d":"PALAS","g":"COLADORES, PALAS, EMBUDOS, RASTRILLOS","u":"ESTANTE A) 3"},{"id":74,"c":"Material de manualidades","s":"","q":"11","d":"RASTRILLOS","g":"COLADORES, PALAS, EMBUDOS, RASTRILLOS","u":"ESTANTE A) 3"},{"id":76,"c":"Material de manualidades","s":"","q":"3","d":"PAQUETES DE LENTEJUELAS BLANCAS","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":77,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE DE PERLAS HIDROGEL","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":78,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE 50 PIEZAS DE OJOS","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":79,"c":"Material de manualidades","s":"","q":"1","d":"25 PIEZAS OJOS MEDIANOS","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":80,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE FOMY BLANCO MOLDEABLE","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":81,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE PERLITAS MANUALIDADES","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":82,"c":"Material de manualidades","s":"","q":"2","d":"BOTES BOLITAS ROJAS MANUALIDAD","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":83,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE BOLITAS MANUALIDAD","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":84,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE CADENA DORADA","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":85,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE LUNAS Y ESTRELLAS ROJAS","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":86,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE CHICO DE POMPONES AZUL REY","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":87,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE CHICO DE POMPONES CAFÉ","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":88,"c":"Material de manualidades","s":"","q":"11","d":"POMPONES NEGROS GRANDE","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":89,"c":"Material de manualidades","s":"","q":"1","d":"POMPON GRANDE VERDE","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":90,"c":"Material de manualidades","s":"","q":"1","d":"POMPO BLANCO","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":91,"c":"Material de manualidades","s":"","q":"1","d":"CAJA DE BOTONES","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":92,"c":"Material de manualidades","s":"","q":"1","d":"CAJA DE TACHUELAS","g":"LENTEJUELAS, BOTONES, OJITOS, PERLAS HIDROGEL","u":"ESTANTE A) 3"},{"id":94,"c":"Artes","s":"","q":"=","d":"ESTAMBRES Y LISTONES","g":"","u":"ESTANTE A) 4"},{"id":95,"c":"Artes","s":"","q":"1","d":"BOTE DE LISTONES DE EMOCIONES","g":"","u":"ESTANTE A) 4"},{"id":96,"c":"Artes","s":"","q":"1","d":"BOTE DE LISTONES DE AFIRMACION","g":"","u":"ESTANTE A) 4"},{"id":97,"c":"Artes","s":"","q":"1","d":"PAQUETE ESTAMBRE DE COLORES","g":"","u":"ESTANTE A) 4"},{"id":98,"c":"Artes","s":"","q":"","d":"ESTAMBRE ROJO","g":"","u":"ESTANTE A) 4"},{"id":99,"c":"Artes","s":"","q":"","d":"ESTAMBRE VERDE","g":"","u":"ESTANTE A) 4"},{"id":100,"c":"Artes","s":"","q":"","d":"ESTAMBRE BLANCO","g":"","u":"ESTANTE A) 4"},{"id":101,"c":"Artes","s":"","q":"","d":"LISTON PLATEADO Y DORADO","g":"","u":"ESTANTE A) 4"},{"id":102,"c":"Artes","s":"","q":"","d":"ESTAMBRE NEGRO","g":"","u":"ESTANTE A) 4"},{"id":103,"c":"Artes","s":"","q":"=","d":"20 TEJEDORAS DE MADERA","g":"","u":"ESTANTE A) 4"},{"id":104,"c":"Material de manualidades","s":"","q":"=","d":"69 MOLDES","g":"","u":"ESTANTE A) 4"},{"id":105,"c":"Artes","s":"","q":"=","d":"CURLY, ESTAMBRES, LISTONES","g":"","u":"ESTANTE A) 4"},{"id":106,"c":"Material de manualidades","s":"","q":"","d":"CURLY NARANJA","g":"","u":"ESTANTE A) 4"},{"id":107,"c":"Material de manualidades","s":"","q":"","d":"CURLY BLANCO","g":"","u":"ESTANTE A) 4"},{"id":108,"c":"Material de manualidades","s":"","q":"","d":"CURLY MELON","g":"","u":"ESTANTE A) 4"},{"id":109,"c":"Material de manualidades","s":"","q":"","d":"CURLY ROSA PALO","g":"","u":"ESTANTE A) 4"},{"id":110,"c":"Material de manualidades","s":"","q":"","d":"CURLY ROSA FUERTE","g":"","u":"ESTANTE A) 4"},{"id":111,"c":"Material de manualidades","s":"","q":"","d":"CURLY VERDE","g":"","u":"ESTANTE A) 4"},{"id":112,"c":"Material de manualidades","s":"","q":"","d":"CURLY ROJO","g":"","u":"ESTANTE A) 4"},{"id":113,"c":"Material de manualidades","s":"","q":"","d":"CURLY AZUL","g":"","u":"ESTANTE A) 4"},{"id":114,"c":"Material de manualidades","s":"","q":"","d":"CURLY AMARILLO","g":"","u":"ESTANTE A) 4"},{"id":115,"c":"Artes","s":"","q":"","d":"LISTON ROJO","g":"","u":"ESTANTE A) 4"},{"id":116,"c":"Artes","s":"","q":"","d":"LISTON NARANJA","g":"","u":"ESTANTE A) 4"},{"id":117,"c":"Artes","s":"","q":"","d":"LISTON AZUL BAJITO","g":"","u":"ESTANTE A) 4"},{"id":119,"c":"Material de manualidades","s":"","q":"=","d":"PIEDRAS","g":"","u":"ESTANTE A) 5"},{"id":120,"c":"Material de manualidades","s":"","q":"2","d":"PAQUETES PIEDRAS MEDIANAS CLARAS","g":"","u":"ESTANTE A) 5"},{"id":121,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE PIEDRAS OSCURAS","g":"","u":"ESTANTE A) 5"},{"id":122,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE PIEDRAS CLARAS PEQUEÑAS","g":"","u":"ESTANTE A) 5"},{"id":123,"c":"Material de manualidades","s":"","q":"=","d":"ARENA","g":"","u":"ESTANTE A) 5"},{"id":124,"c":"Material de manualidades","s":"","q":"1","d":"BOTE CHICO ARENA DE PLAYA","g":"","u":"ESTANTE A) 5"},{"id":125,"c":"Material de manualidades","s":"","q":"1","d":"BOTE GRANDE ARENA","g":"","u":"ESTANTE A) 5"},{"id":126,"c":"Material de manualidades","s":"","q":"1","d":"BOTE CHICO ARENA NEGRA","g":"","u":"ESTANTE A) 5"},{"id":127,"c":"Material de manualidades","s":"","q":"1","d":"BOTE CHICO ARENA GRIS","g":"","u":"ESTANTE A) 5"},{"id":128,"c":"Material de manualidades","s":"","q":"1","d":"BOTE CHICO ARENA AMARILLA","g":"","u":"ESTANTE A) 5"},{"id":129,"c":"Material de manualidades","s":"","q":"=","d":"PAPEL CRAF Y CAPACILLOS","g":"","u":"ESTANTE A) 5"},{"id":130,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE CAPACILLOS","g":"","u":"ESTANTE A) 5"},{"id":131,"c":"Por revisar","s":"","q":"14","d":"PORTAVASOS","g":"","u":"ESTANTE A) 5"},{"id":132,"c":"Por revisar","s":"","q":"8","d":"CIRCULOS AMARILLOS CON LOGO KB","g":"","u":"ESTANTE A) 5"},{"id":133,"c":"Material de manualidades","s":"","q":"30","d":"PAPELES FILTRO PARA CAFÉ","g":"","u":"ESTANTE A) 5"},{"id":134,"c":"Material de manualidades","s":"","q":"8","d":"BOLSAS CRAFT MINI","g":"","u":"ESTANTE A) 5"},{"id":135,"c":"Material de manualidades","s":"","q":"39","d":"CRAFT CHICAS","g":"","u":"ESTANTE A) 5"},{"id":136,"c":"Material de manualidades","s":"","q":"5","d":"CRAFT MEDIANA","g":"","u":"ESTANTE A) 5"},{"id":137,"c":"Material de manualidades","s":"","q":"25","d":"CRAFT GRANDE","g":"","u":"ESTANTE A) 5"},{"id":138,"c":"Artes","s":"","q":"=","d":"HILOS, LIGAS, ALFILERES, COLLARES","g":"","u":"ESTANTE A) 5"},{"id":139,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE COLLARES DORADOS","g":"","u":"ESTANTE A) 5"},{"id":140,"c":"Artes","s":"","q":"1","d":"HILO BLANCO","g":"","u":"ESTANTE A) 5"},{"id":141,"c":"Artes","s":"","q":"1","d":"HILO AZUL","g":"","u":"ESTANTE A) 5"},{"id":142,"c":"Artes","s":"","q":"1","d":"HILO ROSA CHICLE","g":"","u":"ESTANTE A) 5"},{"id":143,"c":"Material de manualidades","s":"","q":"1","d":"BOTE CHICO LLENO DE ALFILERES","g":"","u":"ESTANTE A) 5"},{"id":144,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE DE CADENA DORADA","g":"","u":"ESTANTE A) 5"},{"id":145,"c":"Material de manualidades","s":"","q":"1","d":"MINI CADENA PLATEADA","g":"","u":"ESTANTE A) 5"},{"id":146,"c":"Artes","s":"","q":"1","d":"BOTE DE HILOS DE COLORES","g":"","u":"ESTANTE A) 5"},{"id":147,"c":"Artes","s":"","q":"2","d":"TEJEDORES","g":"","u":"ESTANTE A) 5"},{"id":149,"c":"Material de manualidades","s":"","q":"3","d":"L ACEITE PARA BEBÉ","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":150,"c":"Material de manualidades","s":"","q":"1","d":"CREMA 600 ML CORPORAL","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":151,"c":"Material de manualidades","s":"","q":"1","d":"BOLEADORA NEGRA","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":152,"c":"Material de manualidades","s":"","q":"1","d":"PASTA DE DIENTES","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":153,"c":"Material de manualidades","s":"","q":"1","d":"BOTE DE COLORANTE ARTIFICIAL AZUL (100G)","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":154,"c":"Material de manualidades","s":"","q":"2","d":"CABALLITOS AZULES COLORANTE","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":155,"c":"Material de manualidades","s":"","q":"1","d":"CABALLITO ROJO","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":156,"c":"Material de manualidades","s":"","q":"1","d":"CABALLITO AMARILLO","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":157,"c":"Material de manualidades","s":"","q":"2","d":"CABALLITO NARANJA","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":158,"c":"Material de manualidades","s":"","q":"1","d":"CABALLITO MORADO","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":159,"c":"Material de manualidades","s":"","q":"1","d":"CABALLITO VERDE","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":160,"c":"Material de manualidades","s":"","q":"1","d":"CABALLITO VERDE","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":161,"c":"Material de manualidades","s":"","q":"1","d":"CABALLITO ROSA","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":162,"c":"Material de manualidades","s":"","q":"1","d":"COLORANTE TEXTIL ROJO ESCARLATA","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":163,"c":"Material de manualidades","s":"","q":"1","d":"COLORANTE TEXTIL AMARILLO","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":164,"c":"Material de manualidades","s":"","q":"1","d":"COLORANTE AZUL CLARO","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":165,"c":"Material de manualidades","s":"","q":"1","d":"COLORANTE ROSA MEXICANO","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":166,"c":"Material de manualidades","s":"","q":"1","d":"PAQUETE 7 GOTEROS CON SU BOTE","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":167,"c":"Material de manualidades","s":"","q":"16","d":"GOTEROS SOLOS","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":168,"c":"Material de manualidades","s":"","q":"2","d":"JERINGAS SIN AGUJA","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":169,"c":"Material de manualidades","s":"","q":"1","d":"SET DE BROCHAS Y 1 ESPEJO","g":"ACEITE DE BEBÉ, PINTURA VEGETAL, COTONES, GOTEROS","u":"ESTANTE A) 5"},{"id":172,"c":"Teatro","s":"","q":"2","d":"MALETINES DE CARTON","g":"TEATRO DE MARIONETAS","u":"ESTANTE B) 1"},{"id":173,"c":"Teatro","s":"","q":"1","d":"TAPETE AMARILLO","g":"TEATRO DE MARIONETAS","u":"ESTANTE B) 1"},{"id":175,"c":"Artículos de papelería","s":"","q":"=","d":"PAPEL CHINA","g":"","u":"ESTANTE B) 2"},{"id":176,"c":"Artículos de papelería","s":"","q":"","d":"BLANCO","g":"","u":"ESTANTE B) 2"},{"id":177,"c":"Artículos de papelería","s":"","q":"","d":"AMARILLO","g":"","u":"ESTANTE B) 2"},{"id":178,"c":"Artículos de papelería","s":"","q":"","d":"NEGRO","g":"","u":"ESTANTE B) 2"},{"id":179,"c":"Artículos de papelería","s":"","q":"","d":"ROSA MEXICANO","g":"","u":"ESTANTE B) 2"},{"id":180,"c":"Artículos de papelería","s":"","q":"","d":"VERDE LIMON","g":"","u":"ESTANTE B) 2"},{"id":181,"c":"Artículos de papelería","s":"","q":"","d":"VERDE PISTACHE","g":"","u":"ESTANTE B) 2"},{"id":182,"c":"Artículos de papelería","s":"","q":"=","d":"PAPEL CELOFAN","g":"","u":"ESTANTE B) 2"},{"id":183,"c":"Artículos de papelería","s":"","q":"","d":"PLATEADO","g":"","u":"ESTANTE B) 2"},{"id":184,"c":"Artículos de papelería","s":"","q":"","d":"AMARILLO","g":"","u":"ESTANTE B) 2"},{"id":185,"c":"Artículos de papelería","s":"","q":"","d":"MELON","g":"","u":"ESTANTE B) 2"},{"id":186,"c":"Artículos de papelería","s":"","q":"","d":"ROSA MEXICANO","g":"","u":"ESTANTE B) 2"},{"id":187,"c":"Artículos de papelería","s":"","q":"","d":"VERDE LIMON","g":"","u":"ESTANTE B) 2"},{"id":188,"c":"Artículos de papelería","s":"","q":"","d":"VERDE BANDERA","g":"","u":"ESTANTE B) 2"},{"id":189,"c":"Artículos de papelería","s":"","q":"","d":"NARANJA","g":"","u":"ESTANTE B) 2"},{"id":190,"c":"Material de manualidades","s":"","q":"=","d":"PLASTILINA","g":"","u":"ESTANTE B) 2"},{"id":191,"c":"Material de manualidades","s":"","q":"1","d":"ROJA","g":"","u":"ESTANTE B) 2"},{"id":192,"c":"Material de manualidades","s":"","q":"4","d":"PEDAZOS DE GRIS","g":"","u":"ESTANTE B) 2"},{"id":193,"c":"Material de manualidades","s":"","q":"3","d":"AZUL REY","g":"","u":"ESTANTE B) 2"},{"id":194,"c":"Material de manualidades","s":"","q":"2","d":"AZUL CIELO","g":"","u":"ESTANTE B) 2"},{"id":195,"c":"Material de manualidades","s":"","q":"4","d":"CAFÉ","g":"","u":"ESTANTE B) 2"},{"id":196,"c":"Material de manualidades","s":"","q":"","d":"PLASTILINAS MEZCLADAS: ROJAS, AZUL REY, AZUL CIELO, SALMON","g":"","u":"ESTANTE B) 2"},{"id":198,"c":"Artes","s":"","q":"2","d":"JUEGOS DE SELLOS DIDACTIVOS","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":199,"c":"Artes","s":"","q":"3","d":"SELLOS REVISADO KB","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":200,"c":"Material de manualidades","s":"","q":"=","d":"13 ABATELENGUAS","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":201,"c":"Material de manualidades","s":"","q":"=","d":"TIJERAS Y VASOS EN CAJA","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":202,"c":"Material de manualidades","s":"","q":"14","d":"TIJERAS","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":203,"c":"Material de manualidades","s":"","q":"2","d":"JUEGOS DE TIJERAS DESARMABLES","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":204,"c":"Material de manualidades","s":"","q":"17","d":"VASOS","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":205,"c":"Material de manualidades","s":"","q":"=","d":"17 TIJERAS EN BASE DE MADERA","g":"SELLOS DIDACTICOS","u":"ESTANTE B) 2"},{"id":207,"c":"Material de manualidades","s":"","q":"=","d":"14B DIAMANTINA, HOJUELAS, PIEDRAS","g":"","u":"ESTANTE B) 3"},{"id":208,"c":"Material de manualidades","s":"","q":"","d":"DIAMANTINA VERDE","g":"","u":"ESTANTE B) 3"},{"id":209,"c":"Material de manualidades","s":"","q":"","d":"DIAMANTINA AQUA","g":"","u":"ESTANTE B) 3"},{"id":210,"c":"Material de manualidades","s":"","q":"","d":"DIAMANTINA ROJA","g":"","u":"ESTANTE B) 3"},{"id":211,"c":"Material de manualidades","s":"","q":"","d":"DIAMANTINA NARANJA","g":"","u":"ESTANTE B) 3"},{"id":212,"c":"Material de manualidades","s":"","q":"","d":"DIAMANTINA CAFÉ","g":"","u":"ESTANTE B) 3"},{"id":213,"c":"Material de manualidades","s":"","q":"","d":"DIAMANTINA COBRE","g":"","u":"ESTANTE B) 3"},{"id":214,"c":"Material de manualidades","s":"","q":"","d":"DIAMANTINA AZUL","g":"","u":"ESTANTE B) 3"},{"id":215,"c":"Material de manualidades","s":"","q":"","d":"PEGA DIAMANTINA ROJA Y VERDE","g":"","u":"ESTANTE B) 3"},{"id":216,"c":"Material de manualidades","s":"","q":"","d":"HOJUELAS PLATEADAS, ROJAS, DORADAS, TORNASOL","g":"","u":"ESTANTE B) 3"},{"id":217,"c":"Material de manualidades","s":"","q":"","d":"PIEDRAS PARA PECERA: BEIGE, VERDE, AQUA","g":"","u":"ESTANTE B) 3"},{"id":218,"c":"Material de manualidades","s":"","q":"=","d":"9B PLUMAS DE COLORES, LIMPIAPIPAS, GISES, CONFETI","g":"","u":"ESTANTE B) 3"},{"id":219,"c":"Material de manualidades","s":"","q":"1","d":"BOLSA GRANDE DE CONFETI","g":"","u":"ESTANTE B) 3"},{"id":220,"c":"Material de manualidades","s":"","q":"","d":"MINI GISES DE COLORES PASTELES","g":"","u":"ESTANTE B) 3"},{"id":221,"c":"Material de manualidades","s":"","q":"","d":"LIMPIAPIPAS VERDE, CAFÉ, MORADO, ROJO, NEGRO","g":"","u":"ESTANTE B) 3"},{"id":222,"c":"Material de manualidades","s":"","q":"","d":"PEDACERIA DE LIMPIAPIPAS DIFERENTES COLORES","g":"","u":"ESTANTE B) 3"},{"id":223,"c":"Material de manualidades","s":"","q":"=","d":"12B. ABATELENGUAS USADOS Y PALOS DE MADERA","g":"","u":"ESTANTE B) 3"},{"id":224,"c":"Material de manualidades","s":"","q":"=","d":"11B. ASERRIN DE COLOR (NARANJA, VERDE), VIRUTA DE MADERA","g":"","u":"ESTANTE B) 3"},{"id":225,"c":"Artículos de papelería","s":"","q":"=","d":"10B. BOLSAS DE CELOFAN","g":"","u":"ESTANTE B) 3"},{"id":226,"c":"Geografía","s":"","q":"=","d":"ROMPECABEZAS GEOGRAFIA Y CUERPO HUMANO","g":"","u":"ESTANTE B) 3"},{"id":227,"c":"Geografía","s":"","q":"2","d":"REPUBLICA MEXICANA","g":"","u":"ESTANTE B) 3"},{"id":228,"c":"Geografía","s":"","q":"2","d":"TAMAULIPAS","g":"","u":"ESTANTE B) 3"},{"id":229,"c":"Por revisar","s":"","q":"1","d":"CUERPO HUMANO","g":"","u":"ESTANTE B) 3"},{"id":231,"c":"Eventos","s":"","q":"=","d":"GLOBOS, CORTINAS METALICAS, PORTAGLOBO","g":"","u":"ESTANTE B) 4"},{"id":232,"c":"Eventos","s":"","q":"","d":"DIVERSAS CORTINAS (ROSA, PLATEADO, NEGRO, ROJA, SAN VALENTIN)","g":"","u":"ESTANTE B) 4"},{"id":233,"c":"Eventos","s":"Navidad","q":"","d":"DIVERSOS GLOBOS DECORATIVOS (NAVIDEÑO, ROJO, AZUL, BLANCO CON NEGRO)","g":"","u":"ESTANTE B) 4"},{"id":234,"c":"Eventos","s":"","q":"43","d":"PORTAGLOBOS DE PLASTICO","g":"","u":"ESTANTE B) 4"},{"id":235,"c":"Eventos","s":"","q":"34","d":"CHUPONES PARA GLOBOS","g":"","u":"ESTANTE B) 4"},{"id":236,"c":"Eventos","s":"","q":"6","d":"PORTAGLOBOS DE MADERA","g":"","u":"ESTANTE B) 4"},{"id":237,"c":"Eventos","s":"","q":"7","d":"GLOBOS CHICOS BEIGE","g":"","u":"ESTANTE B) 4"},{"id":238,"c":"Eventos","s":"","q":"2","d":"PAQ DE 50 PIEZAS GLOBOS NEGROS #9","g":"","u":"ESTANTE B) 4"},{"id":239,"c":"Eventos","s":"","q":"1","d":"PAQ 80 PIEZAS GLOBOS DIVERSOS COLORES","g":"","u":"ESTANTE B) 4"},{"id":240,"c":"Eventos","s":"","q":"1","d":"PAQ 10 GLOBOS PLATEADOS Y 1 GLOBO JUMBO PLATEADO","g":"","u":"ESTANTE B) 4"},{"id":241,"c":"Eventos","s":"","q":"16","d":"GLOBOS DE PALITOS PLATEADOS","g":"","u":"ESTANTE B) 4"},{"id":242,"c":"Eventos","s":"","q":"32","d":"GLOBOS DORADOS","g":"","u":"ESTANTE B) 4"},{"id":243,"c":"Eventos","s":"","q":"10","d":"GLOBOS GRIS Y 1 JUMBO GRIS","g":"","u":"ESTANTE B) 4"},{"id":244,"c":"Eventos","s":"","q":"30","d":"GLOBOS AMARILLOS Y 1 JUMBO AMARILLO","g":"","u":"ESTANTE B) 4"},{"id":245,"c":"Eventos","s":"","q":"1","d":"PAQ GLOBOS AZUL ROYAL 50 PIEZAS #9","g":"","u":"ESTANTE B) 4"},{"id":246,"c":"Eventos","s":"","q":"60","d":"GLOBOS AZUL ROYAL #9","g":"","u":"ESTANTE B) 4"},{"id":247,"c":"Eventos","s":"","q":"43","d":"GLOBOS #9 VERDE LIMA","g":"","u":"ESTANTE B) 4"},{"id":248,"c":"Eventos","s":"","q":"10","d":"GLOBOS MORADOS","g":"","u":"ESTANTE B) 4"},{"id":249,"c":"Material de manualidades","s":"","q":"=","d":"34 GODETE PARA PINTURA DIGITAL","g":"","u":"ESTANTE B) 4"},{"id":251,"c":"Material de manualidades","s":"","q":"6","d":"ESCOBETILLA","g":"ESCOBETILLA, PEINE, ESPONJAS","u":"ESTANTE B) 4"},{"id":252,"c":"Material de manualidades","s":"","q":"11","d":"PEINES","g":"ESCOBETILLA, PEINE, ESPONJAS","u":"ESTANTE B) 4"},{"id":253,"c":"Material de manualidades","s":"","q":"17","d":"ESPONJAS","g":"ESCOBETILLA, PEINE, ESPONJAS","u":"ESTANTE B) 4"},{"id":254,"c":"Material de manualidades","s":"","q":"=","d":"5 MANDILES","g":"ESCOBETILLA, PEINE, ESPONJAS","u":"ESTANTE B) 4"},{"id":255,"c":"Material de manualidades","s":"","q":"=","d":"VELCRO NEGRO Y BLANCO (20 M C/U)","g":"ESCOBETILLA, PEINE, ESPONJAS","u":"ESTANTE B) 4"},{"id":257,"c":"Artículos de papelería","s":"","q":"=","d":"16 PAQUETES HOJAS BLANCAS TAMAÑO CARTA 500 C/U","g":"","u":"ESTANTE B) 5"},{"id":258,"c":"Material de manualidades","s":"","q":"=","d":"70 PALITOS DE MADERA CON PUNTA AZUL DECORACION PAPEL CHINA","g":"","u":"ESTANTE B) 5"},{"id":260,"c":"Material de manualidades","s":"","q":"=","d":"CAJA DE SOMBREROS","g":"","u":"ESTANTE C) 1"},{"id":262,"c":"Pensamiento matemático","s":"","q":"=","d":"195 PIEZAS JUEGOS DE NUMEROS","g":"","u":"ESTANTE C) 2"},{"id":263,"c":"Pensamiento matemático","s":"","q":"=","d":"220 PIEZAS RANITAS NUMERICAS","g":"","u":"ESTANTE C) 2"},{"id":264,"c":"Pensamiento matemático","s":"","q":"=","d":"115 PIEZAS JUEGO DE NUMEROS","g":"","u":"ESTANTE C) 2"},{"id":265,"c":"Juegos didácticos","s":"","q":"=","d":"26 PIEZAS JUEGO DOMINO FOMY","g":"","u":"ESTANTE C) 2"},{"id":266,"c":"Por revisar","s":"","q":"=","d":"7 PRIMAS DE PLASTICO DE COLORES","g":"","u":"ESTANTE C) 2"},{"id":267,"c":"Pensamiento matemático","s":"","q":"=","d":"2 PIRINDAS Y 2 DADOS","g":"","u":"ESTANTE C) 2"},{"id":268,"c":"Pensamiento matemático","s":"","q":"=","d":"NUMEROS PLASTIFICADOS 11 JUEGOS Y 15 PIEZAS DE FIG GEOMETRICAS","g":"","u":"ESTANTE C) 2"},{"id":269,"c":"Pensamiento matemático","s":"","q":"=","d":"400 FICHAS DE COLORES","g":"","u":"ESTANTE C) 2"},{"id":271,"c":"Pensamiento matemático","s":"","q":"=","d":"1 JUEGO DE MESA DE FRACCIONES","g":"FIG GEOMETRICAS ANIMALITOS 5 PIEZAS Y 1 TEOREMA DE PITAGORAS","u":"ESTANTE C) 2"},{"id":273,"c":"Pensamiento matemático","s":"","q":"=","d":"1 JUEGO DOMINA TU MENTE","g":"25 PIEZAS, 2 DADOS, 15 CARTAS","u":"ESTANTE C) 2"},{"id":275,"c":"Pensamiento matemático","s":"","q":"=","d":"1 BINGO DE MULTPLICAR","g":"4 BASES, 1 RELOJ DE ARENA, 1 INSTRUCTIVO, 55 CARTAS Y 116 FICHAS","u":"ESTANTE C) 2"},{"id":277,"c":"Pensamiento matemático","s":"","q":"=","d":"1 JUEGO DE PITAGORAS","g":"5 TABLAS DE FICHAS, 1 INSTRUCTIVO, 1 CARTA GRANDE, 18 CARTAS Y 60 MINIS CARTA","u":"ESTANTE C) 2"},{"id":279,"c":"Pensamiento matemático","s":"","q":"=","d":"1 JUEGO DE FRACCIONES","g":"1 CARTA, 40 PIEZAS","u":"ESTANTE C) 2"},{"id":281,"c":"Juegos didácticos","s":"","q":"","d":"ROMPECABEZAS (55 PIEZAS) — TEMA NO ESPECIFICADO","g":"","u":"ESTANTE C) 2"},{"id":296,"c":"Juegos didácticos","s":"","q":"=","d":"LOTERIA Y MEMORAMAS","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":297,"c":"Juegos didácticos","s":"","q":"9","d":"CARTAS DE LOTERIA FIG GEOMETRICA","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":298,"c":"Pensamiento matemático","s":"","q":"9","d":"CARTAS LOTERIA NUMEROS Y 20 BARAJAS","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":299,"c":"Juegos didácticos","s":"","q":"6","d":"PIEZAS JUEGO DE FIG GEOMETRICA","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":300,"c":"Pensamiento matemático","s":"","q":"9","d":"DADOS DE MULTIPLICAR","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":301,"c":"Pensamiento matemático","s":"","q":"","d":"9 DADOS Y 12 DADOS CHICOS","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":302,"c":"Pensamiento matemático","s":"","q":"","d":"23 JUEGO DE NUMEROS DE FOMY","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":303,"c":"Juegos didácticos","s":"","q":"6","d":"BARAJAS 40 PIEZAS C/U","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":304,"c":"Juegos didácticos","s":"","q":"CAJA CON CUBOS AMARILLOS","d":"LOTERIA Y MEMORAMAS","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":305,"c":"Juegos didácticos","s":"","q":"20","d":"RECTANGULARES","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":306,"c":"Juegos didácticos","s":"","q":"93","d":"CUBOS","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":307,"c":"Juegos didácticos","s":"","q":"NUMEROS EN INGLES (17 PIEZAS)","d":"LOTERIA Y MEMORAMAS","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":308,"c":"Juegos didácticos","s":"","q":"4","d":"PIEZAS DE FIG GEOMETRICA DE MADERA","g":"55 JUEGO DE BLOQUES","u":"ESTANTE C) 3"},{"id":320,"c":"Teatro","s":"","q":"35","d":"DIADEMAS","g":"","u":"ESTANTE D) 2"},{"id":321,"c":"Teatro","s":"","q":"","d":"CORTINAS DE TEATRO: NEGRO, AZUL REY","g":"","u":"ESTANTE D) 2"},{"id":322,"c":"Teatro","s":"","q":"36","d":"TITERES","g":"","u":"ESTANTE D) 2"},{"id":323,"c":"Teatro","s":"","q":"35","d":"MASCARAS DE ANIMALES","g":"","u":"ESTANTE D) 2"},{"id":324,"c":"Teatro","s":"","q":"27","d":"VICERAS Y FIGURAS DIVERSAS","g":"","u":"ESTANTE D) 2"},{"id":326,"c":"Teatro","s":"","q":"7","d":"GORROS DE ENFERMERA","g":"MASCARAS DE ANIMALES Y OTRAS ACTIVIDADES","u":"ESTANTE D) 2"},{"id":327,"c":"Teatro","s":"","q":"3","d":"GORROS DE POLICIA","g":"MASCARAS DE ANIMALES Y OTRAS ACTIVIDADES","u":"ESTANTE D) 2"},{"id":328,"c":"Teatro","s":"","q":"1","d":"CATRINA","g":"MASCARAS DE ANIMALES Y OTRAS ACTIVIDADES","u":"ESTANTE D) 2"},{"id":329,"c":"Teatro","s":"","q":"2","d":"MASCARAS DE VIEJADA","g":"MASCARAS DE ANIMALES Y OTRAS ACTIVIDADES","u":"ESTANTE D) 2"},{"id":330,"c":"Eventos","s":"Carnaval","q":"3","d":"ANTIFAZ CARNAVAL","g":"MASCARAS DE ANIMALES Y OTRAS ACTIVIDADES","u":"ESTANTE D) 2"},{"id":331,"c":"Eventos","s":"Primavera","q":"3","d":"PRIMAVERA","g":"MASCARAS DE ANIMALES Y OTRAS ACTIVIDADES","u":"ESTANTE D) 2"},{"id":334,"c":"Juegos didácticos","s":"","q":"1","d":"BOTE DE INSECTOS CON 56 PIEZAS Y UN LIBRO DE INSECTOS","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":335,"c":"Juegos didácticos","s":"","q":"1","d":"BOTE DE 22 PIEZAS DE ANIMALES Y DINOSAURIOS","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":336,"c":"Juegos didácticos","s":"","q":"1","d":"BOTE DE 17 CARRITOS","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":337,"c":"Juegos didácticos","s":"","q":"1","d":"BOTE DE 20 ANIMALES DE MADERA","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":338,"c":"Juegos didácticos","s":"","q":"1","d":"CAJA LLENA DE FICHAS DE PLASTICO Y METAL","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":339,"c":"Juegos didácticos","s":"","q":"1","d":"RODILLOS DE MADERA Y UTENCILIOS DE COCINA (41 PIEZAS)","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":340,"c":"Juegos didácticos","s":"","q":"1","d":"UTENCILIOS DE COCINA METAL (32 PIEZAS)","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":341,"c":"Juegos didácticos","s":"","q":"1","d":"MEMORAMA (38 PIEZAS)","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":342,"c":"Juegos didácticos","s":"","q":"1","d":"TELA CON DIVISIONES (2 PIEZAS)","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":343,"c":"Juegos didácticos","s":"","q":"1","d":"JUEGO DE MADERA (10 PIEZAS)","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":344,"c":"Juegos didácticos","s":"","q":"1","d":"BOLSA DE ENSAMBLE DE FIGURAS (13 PIEZAS)","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":345,"c":"Juegos didácticos","s":"","q":"1","d":"8 PIEZAS DE ANIMALES DECORATIVOS","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":346,"c":"Juegos didácticos","s":"","q":"","d":"PARTES DE APARATO DIGESTIVO","g":"ESTRELLAS 5 JUEGOS DE FOMY","u":"ESTANTE D) 3"},{"id":348,"c":"Lenguajes","s":"","q":"81","d":"SELLOS DE MADERA Y LETRAS","g":"","u":"ESTANTE DD) 1"},{"id":349,"c":"Lenguajes","s":"","q":"150","d":"LETRAS DE PLASTICO CON IMAN","g":"","u":"ESTANTE DD) 1"},{"id":350,"c":"Lenguajes","s":"","q":"","d":"ALFABETO MOVIL (UNA REGLA DE CUADERNILLA Y SUS PIEZAS)","g":"","u":"ESTANTE DD) 1"},{"id":371,"c":"Artículos de papelería","s":"","q":"47","d":"HOJAS TAMAÑO CARTA 500 C/U","g":"","u":"ESTANTE E) 2"},{"id":373,"c":"Inglés","s":"","q":"JUEGOS EN INGLES","d":"LOTERIA, ALFABETO, BINGO EN INGLES","g":"","u":"ESTANTE E) 3"},{"id":379,"c":"Inglés","s":"","q":"=","d":"FLASHCARDS","g":"MESES EN INGLES","u":"ESTANTE E) 3"},{"id":388,"c":"Inglés","s":"","q":"IMÁGENES DIDACTICAS","d":"LOTERIA, ALFABETO, BINGO EN INGLES","g":"ILUSTRACIONES VARIAS","u":"ESTANTE E) 3"},{"id":397,"c":"Pensamiento matemático","s":"","q":"20","d":"TABLAS DE MADERA DE CONTEO","g":"","u":"ESTANTE E) 5"},{"id":399,"c":"Artículos de papelería","s":"","q":"33","d":"HOJAS TAMAÑO CARTA 500 C/U","g":"","u":"ESTANTE F) 2"},{"id":459,"c":"Eventos","s":"","q":"6","d":"FLOREROS","g":"","u":"BAUL"},{"id":460,"c":"Por revisar","s":"","q":"","d":"RESORTERA Y REPOSICION DE CHALECOS PROTECCION CIVIL","g":"","u":"BAUL"},{"id":461,"c":"Eventos","s":"","q":"","d":"LETREROS VARIOS","g":"","u":"BAUL"},{"id":462,"c":"Artículos de papelería","s":"","q":"","d":"CUADERNOS CONTROL DE TAREAS","g":"","u":"BAUL"},{"id":463,"c":"Eventos","s":"","q":"1","d":"MANTA","g":"","u":"BAUL"},{"id":464,"c":"Por revisar","s":"","q":"","d":"DIVERSOS PELUCHES","g":"","u":"BAUL"},{"id":465,"c":"Por revisar","s":"","q":"2","d":"MUÑECOS KB","g":"","u":"BAUL"},{"id":466,"c":"Por revisar","s":"","q":"","d":"DIVERSAS TAZAS Y TERMOS KB","g":"","u":"BAUL"},{"id":467,"c":"Por revisar","s":"","q":"1","d":"PELUCHE KB","g":"","u":"BAUL"},{"id":468,"c":"Por revisar","s":"","q":"","d":"CAJA DE PORTARETRATOS","g":"","u":"BAUL"},{"id":469,"c":"Por revisar","s":"","q":"","d":"BOLSAS KB ECOLOGICAS","g":"","u":"BAUL"},{"id":470,"c":"Eventos","s":"Primavera","q":"","d":"LETRAS KB DECORATIVAS PRIMAVERA","g":"","u":"BAUL"},{"id":471,"c":"Por revisar","s":"","q":"","d":"PORTARETRATOS","g":"","u":"BAUL"},{"id":477,"c":"Por revisar","s":"","q":"","d":"ARCO DE LUZ","g":"","u":"CLOSET DE ARRIBA DE UNIFORMES B)"},{"id":479,"c":"Por revisar","s":"","q":"","d":"GUATA","g":"","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":482,"c":"Teatro","s":"","q":"=","d":"ESCENOGAFIAS","g":"CIRCULOS DE HULE ESPUMA","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":489,"c":"Teatro","s":"","q":"2","d":"MESAS GRANDES (1 DE MADERA Y OTRA DE METAL)","g":"DIVERSAS ESCENOGRAFIAS","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":490,"c":"Teatro","s":"","q":"2","d":"SILLAS FUNCIONALES","g":"DIVERSAS ESCENOGRAFIAS","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":491,"c":"Teatro","s":"","q":"1","d":"ABANICO FUNCIONAL DE BODEGA","g":"DIVERSAS ESCENOGRAFIAS","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":492,"c":"Teatro","s":"","q":"1","d":"FUTBOLITO","g":"DIVERSAS ESCENOGRAFIAS","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":493,"c":"Teatro","s":"","q":"1","d":"TECLADO CON CARGADOR","g":"DIVERSAS ESCENOGRAFIAS","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":494,"c":"Teatro","s":"","q":"1","d":"CAJA DE MANTELES","g":"DIVERSAS ESCENOGRAFIAS","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":495,"c":"Teatro","s":"","q":"1","d":"LUNA","g":"DIVERSAS ESCENOGRAFIAS","u":"CLOSET DE ARRIBA DE UNIFORMES A)"},{"id":289,"c":"Juegos didácticos","s":"","q":"","d":"ROMPECABEZA DE ANIMALITOS","g":"","u":"ESTANTE C) 3"},{"id":353,"c":"Lenguajes","s":"","q":"","d":"ROMPECABEZA SINONIMOS 48 PIEZAS","g":"","u":"ESTANTE DD) 1"},{"id":394,"c":"Geografía","s":"","q":"","d":"LOTERIA DE GEOGRAFIA, ROMPECABEZA Y DOMINO DE GEOGRAFIA, MAPAS","g":"","u":"ESTANTE E) 4"},{"id":416,"c":"Juegos didácticos","s":"","q":"","d":"PUENTE DE LONDRES ROMPECABEZA","g":"","u":"ESTANTE G) 2"},{"id":451,"c":"Fechas cívicas","s":"","q":"","d":"ROMPECABEZA INDEPENDENCIA","g":"","u":"ESTANTE G) 4"},{"id":453,"c":"Juegos didácticos","s":"","q":"","d":"DIVERSOS ROMPECABEZAS","g":"","u":"ESTANTE G) 4"},{"id":456,"c":"Juegos didácticos","s":"","q":"","d":"DIVERSOS ROMPECABEZAS","g":"","u":"ESTANTE G) 5"}];
+
+const CATS = [
+  ["Juegos didácticos","🧩","#e7f0fb","#2f5f97"],
+  ["Pensamiento matemático","🔢","#e8f5ee","#2f7d4f"],
+  ["Lenguajes","🔤","#f1ecfb","#6343a8"],
+  ["Inglés","💬","#e6f3f7","#1f6f86"],
+  ["Geografía","🌎","#e5f4f1","#22776a"],
+  ["Material de manualidades","✂️","#fdf0e3","#a35b14"],
+  ["Artes","🎨","#fbe9ef","#a33a62"],
+  ["Artículos de papelería","📎","#eef1f5","#4a5866"],
+  ["Teatro","🎭","#f6eafa","#83409a"],
+  ["Fechas cívicas","🇲🇽","#eaf5e9","#3b7a33"],
+  ["Eventos","🎉","#fff5d6","#8a6a0c"],
+  ["Por revisar","🔍","#f1f1f1","#6b6b6b"]
+];
+const CAT = Object.fromEntries(CATS.map(([n,i,bg,fg])=>[n,{i,bg,fg}]));
+const BY_ID = Object.fromEntries(DATA.map(x=>[x.id,x]));
+const CONDS = ["En buen estado","Incompleto","Muy usado"];
+
+/* ---------- almacenamiento ---------- */
+const KEY = "bodegaKB.v2";
+let S = load();
+function load(){
+  let s;
+  try{ s = JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  s = s || {};
+  s.moves = s.moves || [];
+  s.cond = s.cond || {};
+  s.order = s.order || [];
+  s.me = s.me || "";
+  if(!s.migrated){ migrateOld(s); s.migrated = true; }
+  return s;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("No se pudo guardar en este dispositivo"); } }
+function migrateOld(s){
+  // Datos capturados con el catálogo anterior (clave bodega-kb-mov-<fila>)
+  DATA.forEach(x=>{
+    let old; try{ old = JSON.parse(localStorage.getItem("bodega-kb-mov-"+x.id)||"null"); }catch(e){}
+    if(!old) return;
+    if(old.condition && !s.cond[x.id]) s.cond[x.id] = {v:old.condition, at:old.date||today()};
+    if(old.status==="En préstamo") s.moves.push(mkMove(x.id,"salida",{fecha:old.date||"",persona:old.who||"",obs:"Traído del catálogo anterior"}));
+  });
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function mkMove(id,type,f){ return Object.assign({mid:uid(),id,type,ts:new Date().toISOString()},f); }
+
+/* ---------- utilidades ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const today = ()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fmt = d=>{ if(!d) return "—"; const [y,m,dd]=d.split("-"); const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]; return +dd+" "+M[+m-1]+" "+y; };
+const days = d=>Math.floor((new Date(today())-new Date(d))/864e5);
+function nice(s){ // TEXTO EN MAYÚSCULAS → Texto en mayúsculas
+  s = String(s||"").toLowerCase();
+  s = s.replace(/\bkb\b/g,"KB");
+  return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function ref(s){ return nice(s).replace(/\b([a-z]{1,2})\)/g,m=>m.toUpperCase()); }
+function qtyText(x){
+  if(x.q==="") return {t:"No especificada",p:true};
+  if(x.q==="=") return {t:"Viene en la descripción",p:true};
+  if(/^\d+(\.\d+)?$/.test(x.q)) return {t:x.q};
+  return {t:"Dato original: "+nice(x.q)};
+}
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),2200); }
+
+/* ---------- estado derivado ---------- */
+function movesOf(id){ return S.moves.filter(m=>m.id===id).sort((a,b)=>a.ts<b.ts?-1:1); }
+function current(id){ // último movimiento válido
+  const m = movesOf(id).filter(m=>!m.void);
+  return m[m.length-1];
+}
+function isOut(id){ const c=current(id); return !!c && c.type==="salida"; }
+function activeLoans(){ return DATA.filter(x=>isOut(x.id)).map(x=>({x,m:current(x.id)})).sort((a,b)=>(a.m.fecha||"")<(b.m.fecha||"")?-1:1); }
+
+/* ---------- catálogo ---------- */
+let selCat = "Todas", avail = "all";
+function drawChips(){
+  const counts = {}; DATA.forEach(x=>counts[x.c]=(counts[x.c]||0)+1);
+  const list = [["Todas","📦","#eef1f5",null,DATA.length], ...CATS.filter(c=>counts[c[0]]).map(c=>[c[0],c[1],c[2],c[3],counts[c[0]]])];
+  $("#chips").innerHTML = list.map(([n,i,bg,,k])=>`<button class="chip${n===selCat?" on":""}" data-c="${esc(n)}" style="--cbg:${bg}"><i>${i}</i>${esc(n==="Todas"?"Todo":n)} <em>${k}</em></button>`).join("");
+}
+function drawGrid(){
+  const q = norm($("#q").value).trim().split(/\s+/).filter(Boolean);
+  const arr = DATA.filter(x=>{
+    if(selCat!=="Todas" && x.c!==selCat) return false;
+    if(avail==="in" && isOut(x.id)) return false;
+    if(avail==="out" && !isOut(x.id)) return false;
+    if(!q.length) return true;
+    const hay = norm([x.d,x.g,x.u,x.c,x.s,x.q].join(" "));
+    return q.every(w=>hay.includes(w));
+  });
+  drawHome(q.length);
+  $("#count").textContent = (selCat==="Todas"&&!q.length&&avail==="all"?"Todos los materiales · ":"")+arr.length+(arr.length===1?" material":" materiales");
+  $("#catNote").textContent = selCat==="Por revisar" ? "Estos registros aún no tienen categoría definitiva." : "";
+  if(!arr.length){ $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1">No se encontraron materiales con esa búsqueda.</div>`; return; }
+  $("#grid").innerHTML = arr.map(card).join("");
+}
+function drawHome(hasQ){
+  const showHome = selCat==="Todas" && !hasQ && avail==="all";
+  const counts={}; DATA.forEach(x=>counts[x.c]=(counts[x.c]||0)+1);
+  $("#home").innerHTML = showHome ? `<div class="sectitle"><h2>Explora por categoría</h2><span>Toca una categoría para ver sus materiales</span></div>
+    <div class="tiles">${CATS.filter(c=>counts[c[0]]).map(([n,i,bg,fg])=>`<button class="tile" data-c="${esc(n)}" style="--cbg:${bg};--cfg:${fg}"><span class="ti">${i}</span><b>${esc(n)}</b><em>${counts[n]} ${counts[n]===1?"material":"materiales"}</em></button>`).join("")}</div>` : "";
+  if(selCat!=="Todas"){
+    const k=CAT[selCat]||CAT["Por revisar"];
+    $("#catHead").innerHTML = `<div class="banner" style="--cbg:${k.bg};--cfg:${k.fg}"><span class="bi">${k.i}</span><div><small>CATEGORÍA</small><h2>${esc(selCat)}</h2></div><button class="tile back" data-c="Todas">← Todas</button></div>`;
+  } else $("#catHead").innerHTML = "";
+}
+function card(x){
+  const k = CAT[x.c]||CAT["Por revisar"], cur=current(x.id), out=cur&&cur.type==="salida", cond=S.cond[x.id], inOrder=S.order.includes(x.id);
+  const qt = qtyText(x);
+  let badge = "";
+  if(out) badge = `<span class="badge out">● Prestado</span>`;
+  else if(cond && cond.v==="Incompleto") badge = `<span class="badge inc">Incompleto</span>`;
+  else if(cur) badge = `<span class="badge ok">● En bodega</span>`;
+  return `<article class="card${out?" is-out":""}" data-id="${x.id}" style="--cbg:${k.bg};--cfg:${k.fg}">
+    <div class="thumb"><span class="em">${k.i}</span><small>Foto pendiente</small>${badge}</div>
+    <div class="cbody">
+      <div class="cat">${esc(x.c)}${x.s?" · "+esc(x.s):""}</div>
+      <h3>${esc(nice(x.d))}</h3>
+      ${x.g?`<div class="set">${esc(nice(x.g))}</div>`:""}
+      ${out?`<div class="who">Con <b>${esc(cur.persona||"—")}</b> desde ${fmt(cur.fecha)}</div>`:""}
+      <div class="cfoot">
+        <div class="facts"><span title="Referencia original">📍 ${esc(ref(x.u))||"Sin ref."}</span><span title="Cantidad">${qt.p?"Cant. s/d":"× "+esc(qt.t.replace(/^Dato original: /,""))}</span></div>
+        <button class="add${inOrder?" in":""}" data-add="${x.id}" aria-label="${inOrder?"Quitar del pedido":"Agregar al pedido"}">${inOrder?"✓":"+"}</button>
+      </div>
+    </div></article>`;
+}
+
+/* ---------- ficha (detalle) ---------- */
+let openId = null, mode = null;
+function openSheet(id, m){ openId=id; mode=m||null; drawSheet(); $("#veil").classList.add("on"); document.body.style.overflow="hidden"; }
+function closeSheet(){ if(/^#m=/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search); $("#veil").classList.remove("on"); document.body.style.overflow=""; openId=null; mode=null; }
+function drawSheet(){
+  const x = BY_ID[openId]; if(!x) return;
+  const k = CAT[x.c]||CAT["Por revisar"], cur=current(x.id), out=cur&&cur.type==="salida", cond=S.cond[x.id], qt=qtyText(x);
+  const hist = movesOf(x.id).slice().reverse();
+  let action = "";
+  if(mode==="salida"){
+    action = `<div class="sec"><h4>Registrar préstamo</h4>
+      <div class="two">
+        <div><label class="f">Maestra que recibe *</label><input class="f-in" id="fPer" placeholder="Nombre"></div>
+        <div><label class="f">Fecha de salida *</label><input class="f-in" id="fFec" type="date" value="${today()}"></div>
+      </div>
+      <div class="two">
+        <div><label class="f">Entregó (encargada)</label><input class="f-in" id="fEnt" value="${esc(S.me)}" placeholder="Nombre"></div>
+        <div><label class="f">Devolución prevista</label><input class="f-in" id="fPrev" type="date"></div>
+      </div>
+      <label class="f">Observaciones</label><textarea class="f-in" id="fObs" placeholder="Piezas que se entregan, estado al salir…"></textarea>
+      <div class="btns" style="margin-top:12px"><button class="btn" data-do="saveSalida">Guardar préstamo</button><button class="btn ghost" data-do="cancel">Cancelar</button></div></div>`;
+  } else if(mode==="devolucion"){
+    action = `<div class="sec"><h4>Registrar devolución</h4>
+      <div class="two">
+        <div><label class="f">Fecha de devolución *</label><input class="f-in" id="fFec" type="date" value="${today()}"></div>
+        <div><label class="f">Recibió la devolución *</label><input class="f-in" id="fEnt" value="${esc(S.me)}" placeholder="Nombre"></div>
+      </div>
+      <label class="f">¿Regresó completo? *</label>
+      <div class="opts" id="fComp"><button class="opt" data-v="si">Sí, completo</button><button class="opt" data-v="no">No, falta algo</button></div>
+      <label class="f">Condición al regresar</label>
+      <div class="opts" id="fCond">${CONDS.map(c=>`<button class="opt${cond&&cond.v===c?" on":""}" data-v="${c}">${c}</button>`).join("")}</div>
+      <label class="f">Observaciones</label><textarea class="f-in" id="fObs" placeholder="Qué falta, qué se dañó…"></textarea>
+      <div class="btns" style="margin-top:12px"><button class="btn" data-do="saveDev">Guardar devolución</button><button class="btn ghost" data-do="cancel">Cancelar</button></div></div>`;
+  }
+  $("#sheet").innerHTML = `
+    <div class="shead" style="--cbg:${k.bg}"><span class="big">${k.i}</span>
+      <div><div class="cat" style="--cfg:${k.fg}">${esc(x.c)}${x.s?" · "+esc(x.s):""}</div><h3>${esc(nice(x.d))}</h3></div>
+      <button class="close" data-do="close" aria-label="Cerrar">×</button></div>
+    <div class="sbody">
+      <div class="sec">
+        ${out?`<div class="status out">En préstamo · ${esc(cur.persona||"—")} · desde ${fmt(cur.fecha)}${cur.prevista?` · regresa ${fmt(cur.prevista)}`:""}</div>`
+             :`<div class="status ok">En bodega${cur?"":" · sin préstamos registrados"}</div>`}
+        <div class="btns">
+          ${out?`<button class="btn" data-do="dev">Registrar devolución</button>`:`<button class="btn" data-do="sal">Registrar préstamo</button>`}
+          <button class="btn ghost" data-add="${x.id}">${S.order.includes(x.id)?"✓ Quitar del pedido":"+ Agregar a mi pedido"}</button>
+        </div>
+      </div>
+      ${action}
+      <div class="sec"><h4>Datos del inventario</h4><dl>
+        <dt>Cantidad</dt><dd>${qt.p?`<span class="pending">${esc(qt.t)}</span>`:esc(qt.t)}</dd>
+        ${x.g?`<dt>Conjunto</dt><dd>${esc(nice(x.g))}</dd>`:""}
+        <dt>Referencia</dt><dd>${esc(ref(x.u))||"—"} <span class="pending">(dato original, sin validar)</span></dd>
+        <dt>Ubicación física</dt><dd class="pending">Pendiente de validar</dd>
+        <dt>Fotografía</dt><dd class="pending">Pendiente</dd>
+        <dt>Sugerencia pedagógica</dt><dd class="pending">Pendiente de desarrollar</dd>
+        <dt>Edades sugeridas</dt><dd class="pending">Pendiente de definir</dd>
+        <dt>Texto original</dt><dd class="small">${esc(x.d)} · fila ${x.id}</dd>
+      </dl></div>
+      ${qrSection(x)}
+      <div class="sec"><h4>Condición${cond?` · revisada el ${fmt(cond.at)}`:""}</h4>
+        <div class="opts" id="condOpts">${CONDS.map(c=>`<button class="opt${cond&&cond.v===c?" on":""}" data-cond="${c}">${c}</button>`).join("")}</div>
+        ${cond?"":`<div class="small" style="margin-top:6px">Sin revisar. Márcala al revisar físicamente el material.</div>`}
+      </div>
+      <div class="sec"><h4>Historial de este material</h4>
+        ${hist.length?hist.map(mvHtml).join(""):`<div class="small">Todavía no hay movimientos.</div>`}
+      </div>
+    </div>`;
+}
+function mvHtml(m){
+  const s = m.type==="salida"
+    ? `<b>Salida</b> ${fmt(m.fecha)} · la recibe <b>${esc(m.persona||"—")}</b>${m.entrega?` · entregó ${esc(m.entrega)}`:""}${m.prevista?` · regreso previsto ${fmt(m.prevista)}`:""}`
+    : `<b>Devolución</b> ${fmt(m.fecha)} · recibió ${esc(m.entrega||"—")} · ${m.completo==="si"?`<span class="pill ok">Completo</span>`:`<span class="pill bad">Incompleto</span>`}${m.cond?` · ${esc(m.cond)}`:""}`;
+  return `<div class="mv${m.void?" void":""}">${s}${m.obs?`<div class="small">${esc(m.obs)}</div>`:""}
+    ${m.void?`<div class="small">Anulado</div>`:`<div style="margin-top:4px"><button class="btn sm danger" data-void="${m.mid}" style="padding:4px 9px;font-size:12px">Anular</button></div>`}</div>`;
+}
+function val(id){ const e=document.getElementById(id); return e?e.value.trim():""; }
+function sheetAction(act, el){
+  const id = openId;
+  if(act==="close") return closeSheet();
+  if(act==="cancel"){ mode=null; return drawSheet(); }
+  if(act==="sal"){ mode="salida"; drawSheet(); setTimeout(()=>{$("#fPer")&&$("#fPer").focus()},50); return; }
+  if(act==="dev"){ mode="devolucion"; return drawSheet(); }
+  if(act==="saveSalida"){
+    const persona=val("fPer"), fecha=val("fFec");
+    if(!persona||!fecha) return toast("Falta el nombre de la maestra o la fecha");
+    const entrega=val("fEnt"); if(entrega) S.me=entrega;
+    S.moves.push(mkMove(id,"salida",{persona,fecha,entrega,prevista:val("fPrev"),obs:val("fObs")}));
+    save(); mode=null; refresh(); toast("Préstamo registrado");
+  }
+  if(act==="saveDev"){
+    const fecha=val("fFec"), entrega=val("fEnt");
+    const comp=document.querySelector("#fComp .on"), cnd=document.querySelector("#fCond .on");
+    if(!fecha||!entrega||!comp) return toast("Completa fecha, quién recibe y si regresó completo");
+    S.me=entrega;
+    const c = cnd?cnd.dataset.v:"";
+    S.moves.push(mkMove(id,"devolucion",{fecha,entrega,completo:comp.dataset.v,cond:c,obs:val("fObs")}));
+    if(c) S.cond[id]={v:c,at:fecha};
+    else if(comp.dataset.v==="no") S.cond[id]={v:"Incompleto",at:fecha};
+    save(); mode=null; refresh(); toast("Devolución registrada");
+  }
+}
+
+/* ---------- préstamos activos ---------- */
+function drawLoans(){
+  const L = activeLoans();
+  $("#nLoans").textContent = L.length; $("#nLoans").classList.toggle("zero",!L.length);
+  const nCats = new Set(DATA.map(x=>x.c).filter(c=>c!=="Por revisar")).size;
+  $("#stats").innerHTML = `<div><b>${DATA.length}</b><span>materiales</span></div><div><b>${nCats}</b><span>categorías</span></div><div><b>${L.length}</b><span>en préstamo</span></div><div><b>${DATA.length-L.length}</b><span>disponibles</span></div>`;
+  $("#loanList").innerHTML = L.length ? L.map(({x,m})=>{
+    const k=CAT[x.c]||CAT["Por revisar"], d=m.fecha?days(m.fecha):0, late=m.prevista&&m.prevista<today();
+    return `<div class="row" data-id="${x.id}" style="--cbg:${k.bg};cursor:pointer"><div class="dot">${k.i}</div>
+      <div class="grow"><b>${esc(nice(x.d))}</b><span class="small">Con <b style="display:inline">${esc(m.persona||"—")}</b> desde ${fmt(m.fecha)} (${d===0?"hoy":d===1?"hace 1 día":"hace "+d+" días"})${m.prevista?` · ${late?`<span class="late">debía regresar el ${fmt(m.prevista)}</span>`:"regresa "+fmt(m.prevista)}`:""}</span></div>
+      <button class="btn sm" data-devnow="${x.id}">Devolución</button></div>`;
+  }).join("") : `<div class="empty" style="border:0">No hay materiales prestados en este momento.</div>`;
+}
+
+/* ---------- pedido ---------- */
+function drawOrder(){
+  S.order = S.order.filter(id=>BY_ID[id]);
+  $("#nOrder").textContent = S.order.length; $("#nOrder").classList.toggle("zero",!S.order.length);
+  $("#orderList").innerHTML = S.order.length ? S.order.map(id=>{
+    const x=BY_ID[id], k=CAT[x.c]||CAT["Por revisar"], out=isOut(id);
+    return `<div class="row" style="--cbg:${k.bg}"><div class="dot">${k.i}</div>
+      <div class="grow"><b>${esc(nice(x.d))}</b><span class="small">${esc(x.c)} · ${esc(ref(x.u))||"sin referencia"}${out?` · <span class="late" style="color:var(--warn)">ahora prestado a ${esc(current(id).persona||"—")}</span>`:""}</span></div>
+      <button class="btn sm ghost" data-add="${id}">Quitar</button></div>`;
+  }).join("") : `<div class="empty" style="border:0">Tu pedido está vacío. Ve al catálogo y toca <b>+ Pedido</b> en los materiales que necesites.</div>`;
+  $("#orderForm").style.display = S.order.length?"":"none";
+}
+function orderText(){
+  const who=val("oWho")||"(sin nombre)", when=val("oWhen"), obs=val("oObs");
+  return `Pedido a Bodega KB Primaria\nMaestra: ${who}${when?`\nLo necesita: ${fmt(when)}`:""}\n\n`+
+    S.order.map((id,i)=>{const x=BY_ID[id];return `${i+1}. ${nice(x.d)} (${ref(x.u)||"sin ref."}, fila ${x.id})`}).join("\n")+(obs?`\n\nComentarios: ${obs}`:"");
+}
+
+/* ---------- historial ---------- */
+function drawHist(){
+  const all = S.moves.slice().sort((a,b)=>a.ts<b.ts?1:-1);
+  $("#histTable").innerHTML = all.length ? `<table><thead><tr><th>Fecha</th><th>Movimiento</th><th>Material</th><th>Persona</th><th>Detalle</th></tr></thead><tbody>`+
+    all.map(m=>{const x=BY_ID[m.id]; if(!x) return "";
+      return `<tr style="${m.void?"opacity:.5;text-decoration:line-through":""}"><td>${fmt(m.fecha)}</td>
+        <td>${m.type==="salida"?`<span class="pill out">Salida</span>`:`<span class="pill ok">Devolución</span>`}</td>
+        <td><a href="#" data-id="${x.id}" style="color:var(--navy)">${esc(nice(x.d))}</a></td>
+        <td>${m.type==="salida"?esc(m.persona||"—")+(m.entrega?`<div class="small">entregó ${esc(m.entrega)}</div>`:""):"recibió "+esc(m.entrega||"—")}</td>
+        <td class="small">${m.type==="devolucion"?(m.completo==="si"?"Completo":"Incompleto")+(m.cond?" · "+esc(m.cond):""):""}${m.obs?(m.type==="devolucion"?" · ":"")+esc(m.obs):""}${m.void?" (anulado)":""}</td></tr>`}).join("")+`</tbody></table>`
+    : `<div class="empty" style="border:0">Aún no hay movimientos registrados.</div>`;
+}
+
+/* ---------- exportar / importar ---------- */
+function download(name, text, type){
+  const b = new Blob([text],{type}); const a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+const csvCell = v=>{ v=String(v??""); return /[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v; };
+function csv(rows){ return "\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"); }
+function histCsv(){
+  const rows=[["Fecha","Movimiento","Fila fuente","Material","Categoría","Referencia original","Maestra que recibe","Entregó / recibió devolución","Devolución prevista","¿Completo?","Condición al regresar","Observaciones","Anulado","Registrado"]];
+  S.moves.slice().sort((a,b)=>a.ts<b.ts?-1:1).forEach(m=>{const x=BY_ID[m.id]||{};
+    rows.push([m.fecha,m.type==="salida"?"Salida":"Devolución",m.id,x.d,x.c,x.u,m.persona||"",m.entrega||"",m.prevista||"",m.type==="devolucion"?(m.completo==="si"?"Sí":"No"):"",m.cond||"",m.obs||"",m.void?"Sí":"",m.ts]);});
+  return csv(rows);
+}
+function invCsv(){
+  const rows=[["Fila fuente","Categoría","Subcategoría","Descripción original","Conjunto","Cantidad (dato original)","Referencia original","Condición","Fecha revisión condición","Disponibilidad","Prestado a","Fecha del préstamo"]];
+  DATA.forEach(x=>{const c=S.cond[x.id]||{}, cur=current(x.id), out=cur&&cur.type==="salida";
+    rows.push([x.id,x.c,x.s,x.d,x.g,x.q==="="?x.d:x.q||"-",x.u,c.v||"",c.at||"",out?"En préstamo":"En bodega",out?cur.persona:"",out?cur.fecha:""]);});
+  return csv(rows);
+}
+function merge(inc){
+  if(!inc||!Array.isArray(inc.moves)) throw new Error("Archivo no válido");
+  let added=0;
+  const have = Object.fromEntries(S.moves.map(m=>[m.mid,m]));
+  inc.moves.forEach(m=>{
+    if(!m||!m.mid||!BY_ID[m.id]) return;
+    if(have[m.mid]){ if(m.void && !have[m.mid].void){ have[m.mid].void=true; } }
+    else { S.moves.push(m); added++; }
+  });
+  Object.entries(inc.cond||{}).forEach(([id,c])=>{ if(BY_ID[id] && c && (!S.cond[id] || (c.at||"")>(S.cond[id].at||""))) S.cond[id]=c; });
+  save(); return added;
+}
+function dataSheet(){
+  openId=null;
+  const nC = Object.keys(S.cond).length;
+  $("#sheet").innerHTML = `<div class="shead" style="--cbg:#eef1f5"><span class="big">💾</span><div><h3>Respaldo y exportación</h3><div class="small">${S.moves.length} movimientos · ${nC} materiales con condición revisada</div></div><button class="close" data-do="close" aria-label="Cerrar">×</button></div>
+  <div class="sbody">
+    <div class="sec"><div class="note">Los préstamos se guardan <b>en este dispositivo</b>. Para no perderlos, descarga un respaldo de vez en cuando. Si se registran préstamos en otro iPad, importa su respaldo aquí: se juntan sin borrar ni duplicar nada.</div></div>
+    <div class="sec"><h4>Respaldo</h4><div class="btns">
+      <button class="btn" data-x="backup">Descargar respaldo</button>
+      <label class="btn ghost" style="display:inline-block">Importar respaldo<input type="file" id="impFile" accept=".json,application/json" style="display:none"></label></div></div>
+    <div class="sec"><h4>Para Excel</h4><div class="btns">
+      <button class="btn ghost" data-x="inv">Inventario con estado actual (CSV)</button>
+      <button class="btn ghost" data-x="hist">Historial de préstamos (CSV)</button></div></div>
+  </div>`;
+  $("#veil").classList.add("on"); document.body.style.overflow="hidden";
+}
+
+/* ---------- códigos QR ---------- */
+const DEFAULT_BASE = "https://santioest.github.io/bodegakb/";
+function baseUrl(){
+  if(S.base) return S.base.split("#")[0];
+  if(DEFAULT_BASE) return DEFAULT_BASE;
+  if(/^https?:/.test(location.protocol)) return location.href.split("#")[0];
+  return "";
+}
+function itemUrl(id){ const b=baseUrl(); return b ? b+"#m="+id : ""; }
+function qrSvg(text){
+  const q = qrcode(0,"M"); q.addData(text); q.make();
+  const n=q.getModuleCount(), m=2; let d="";
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) d+=`M${c+m} ${r+m}h1v1h-1z`;
+  return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="Código QR"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#10233f"/></svg>`;
+}
+function qrSection(x){
+  const u=itemUrl(x.id);
+  if(!u) return `<div class="sec"><h4>Código QR</h4><div class="note">Para que el QR abra esta ficha desde cualquier iPad, primero hay que publicar el catálogo en una dirección web y escribirla en <b>Etiquetas QR</b>.</div><div class="btns" style="margin-top:10px"><button class="btn sm ghost" data-qrv="${x.id}">Ir a Etiquetas QR</button></div></div>`;
+  return `<div class="sec"><h4>Código QR</h4><div class="qrbox">${qrSvg(u)}<div><b>Escanéalo con la cámara</b><div class="small">Abre esta ficha para ver qué es, su referencia y pedirlo.</div><div class="btns" style="margin-top:10px"><button class="btn sm ghost" data-qrv="${x.id}">Imprimir etiqueta</button></div></div></div></div>`;
+}
+let qrOnly = null;
+function drawQr(){
+  const cats=[...new Set(DATA.map(x=>x.c))], refs=[...new Set(DATA.map(x=>x.u).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es",{numeric:true}));
+  const fc=$("#qrCat"), fr=$("#qrRef");
+  if(!fc.options.length){
+    fc.innerHTML=`<option value="">Todas las categorías</option>`+CATS.filter(c=>cats.includes(c[0])).map(c=>`<option>${esc(c[0])}</option>`).join("");
+    fr.innerHTML=`<option value="">Todas las referencias</option>`+refs.map(r=>`<option value="${esc(r)}">${esc(ref(r))}</option>`).join("");
+  }
+  $("#qrBase").value = S.base || "";
+  $("#qrAuto").textContent = (!S.base && baseUrl()) ? "Dirección que usarán los códigos: "+baseUrl() : "";
+  let arr = DATA.filter(x=>(!fc.value||x.c===fc.value)&&(!fr.value||x.u===fr.value));
+  if(qrOnly!=null){ arr = arr.filter(x=>x.id===qrOnly); }
+  $("#qrOnlyNote").innerHTML = qrOnly!=null ? `Mostrando solo una etiqueta. <a href="#" data-qrall="1">Ver todas</a>` : "";
+  $("#qrCount").textContent = arr.length+(arr.length===1?" etiqueta":" etiquetas");
+  if(!baseUrl()){ $("#qrLabels").innerHTML=`<div class="empty">Escribe arriba la dirección web donde publicaste el catálogo para generar los códigos.</div>`; return; }
+  $("#qrLabels").className = "labels "+($("#qrSize").value||"md");
+  $("#qrLabels").innerHTML = arr.map(x=>{const k=CAT[x.c]||CAT["Por revisar"];
+    return `<div class="label" style="--cfg:${k.fg};--cbg:${k.bg}">${qrSvg(itemUrl(x.id))}<div class="ltxt"><span class="lcat">${k.i} ${esc(x.c)}</span><b>${esc(nice(x.d))}</b><span class="lref">📍 ${esc(ref(x.u))||"Sin referencia"}<i> · sin validar</i></span><span class="lid">Bodega KB Primaria · Nº ${x.id}</span></div></div>`;}).join("");
+}
+
+/* ---------- navegación y eventos ---------- */
+let view="cat";
+function show(v){ view=v; document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v)); document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v)); refresh(); window.scrollTo(0,0); }
+function refresh(){
+  drawLoans(); drawOrder();
+  if(view==="cat") drawGrid();
+  if(view==="hist") drawHist();
+  if(view==="qr") drawQr();
+  if(openId) drawSheet();
+}
+function toggleOrder(id){
+  id=+id; const i=S.order.indexOf(id);
+  if(i>=0){ S.order.splice(i,1); toast("Quitado del pedido"); } else { S.order.push(id); toast("Agregado a tu pedido"); }
+  save(); refresh();
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-add],[data-id],[data-do],[data-void],[data-cond],[data-devnow],[data-x],[data-qrv],[data-qrall],[data-go],.chip,.tile,.tab,#segAvail button,.opts .opt");
+  if(!t) return;
+  if(t.dataset.go){ qrOnly=null; return show(t.dataset.go); }
+  if(t.dataset.qrv){ qrOnly=+t.dataset.qrv; $("#qrCat").value=""; $("#qrRef").value=""; closeSheet(); return show("qr"); }
+  if(t.dataset.qrall){ e.preventDefault(); qrOnly=null; return drawQr(); }
+  if(t.dataset.add){ e.stopPropagation(); return toggleOrder(t.dataset.add); }
+  if(t.classList.contains("tab")) return show(t.dataset.v);
+  if(t.classList.contains("chip")||t.classList.contains("tile")){ selCat=t.dataset.c; drawChips(); drawGrid(); if(t.classList.contains("tile")) $("#v-cat").scrollIntoView({behavior:"smooth"}); else t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); return; }
+  if(t.closest("#segAvail")){ avail=t.dataset.a; document.querySelectorAll("#segAvail button").forEach(b=>b.classList.toggle("on",b===t)); return drawGrid(); }
+  if(t.dataset.devnow){ return openSheet(+t.dataset.devnow,"devolucion"); }
+  if(t.dataset.do) return sheetAction(t.dataset.do,t);
+  if(t.dataset.cond){ S.cond[openId]={v:t.dataset.cond,at:today()}; save(); refresh(); return toast("Condición guardada"); }
+  if(t.dataset.void){ const m=S.moves.find(m=>m.mid===t.dataset.void); if(m && window.confirm("¿Anular este movimiento? Seguirá visible en el historial como anulado.")){ m.void=true; save(); refresh(); } return; }
+  if(t.dataset.x){
+    const d=today();
+    if(t.dataset.x==="backup") download(`BodegaKB_respaldo_${d}.json`, JSON.stringify({app:"bodegaKB",version:2,exported:new Date().toISOString(),moves:S.moves,cond:S.cond},null,1),"application/json");
+    if(t.dataset.x==="inv") download(`BodegaKB_inventario_${d}.csv`, invCsv(),"text/csv;charset=utf-8");
+    if(t.dataset.x==="hist") download(`BodegaKB_historial_${d}.csv`, histCsv(),"text/csv;charset=utf-8");
+    return;
+  }
+  if(t.closest(".opts") && t.classList.contains("opt")){ const g=t.parentElement; const was=t.classList.contains("on"); g.querySelectorAll(".opt").forEach(o=>o.classList.remove("on")); if(!was||g.id==="fComp") t.classList.add("on"); return; }
+  if(t.dataset.id){ e.preventDefault(); return openSheet(+t.dataset.id); }
+});
+$("#veil").addEventListener("click",e=>{ if(e.target.id==="veil") closeSheet(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("#veil").classList.contains("on")) closeSheet(); });
+document.addEventListener("change",e=>{
+  if(e.target.id==="impFile" && e.target.files[0]){
+    const r=new FileReader();
+    r.onload=()=>{ try{ const n=merge(JSON.parse(r.result)); refresh(); dataSheet(); toast(n?`Se agregaron ${n} movimientos`:"No había movimientos nuevos"); }catch(err){ toast("Ese archivo no es un respaldo del catálogo"); } };
+    r.readAsText(e.target.files[0]);
+  }
+});
+$("#q").addEventListener("input",drawGrid);
+["qrCat","qrRef","qrSize"].forEach(i=>$("#"+i).addEventListener("change",()=>{ if(i!=="qrSize") qrOnly=null; drawQr(); }));
+$("#qrBase").addEventListener("change",()=>{ let v=$("#qrBase").value.trim(); if(v && !/^https?:\/\//i.test(v)) v="https://"+v; S.base=v.split("#")[0]; save(); drawQr(); if(S.base) toast("Dirección guardada"); });
+$("#qrPrint").addEventListener("click",()=>{ if(!baseUrl()) return toast("Primero escribe la dirección web del catálogo"); window.print(); });
+function openFromHash(){ const m=location.hash.match(/^#m=(\d+)/); if(m && BY_ID[+m[1]]){ show("cat"); openSheet(+m[1]); } }
+window.addEventListener("hashchange",openFromHash);
+$("#btnData").addEventListener("click",dataSheet);
+$("#oShare").addEventListener("click",async()=>{
+  const text=orderText();
+  if(navigator.share){ try{ await navigator.share({title:"Pedido Bodega KB",text}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text); toast("Pedido copiado: pégalo en WhatsApp o correo"); }
+  catch(e){ download("Pedido_BodegaKB.txt",text,"text/plain"); }
+});
+$("#oLend").addEventListener("click",()=>{
+  const who=val("oWho"); if(!who) return toast("Escribe el nombre de la maestra");
+  const ids=S.order.filter(id=>!isOut(id)), skipped=S.order.length-ids.length, obs=val("oObs"), prev=val("oWhen");
+  ids.forEach(id=>S.moves.push(mkMove(id,"salida",{persona:who,fecha:today(),entrega:S.me||"",prevista:prev,obs:obs?("Pedido: "+obs):""})));
+  S.order=S.order.filter(id=>isOut(id) && !ids.includes(id)); save();
+  ["oWho","oWhen","oObs"].forEach(i=>$("#"+i).value="");
+  refresh(); toast(`${ids.length} préstamos registrados`+(skipped?` · ${skipped} ya estaban prestados`:""));
+});
+$("#oClear").addEventListener("click",()=>{ S.order=[]; save(); refresh(); });
+window.addEventListener("storage",e=>{ if(e.key===KEY){ S=load(); refresh(); } });
+
+drawChips(); refresh(); openFromHash();
+</script>
+</body>
+</html>

@@ -3369,6 +3369,7 @@ $("#oLend").addEventListener("click",()=>{
 $("#oClear").addEventListener("click",()=>{ S.order=[]; save(); refresh(); });
 window.addEventListener("storage",e=>{ if(e.key===KEY){ S=load(); refresh(); } });
 
+(function(){ const m=location.hash.match(/[#&]clave=([^&]+)/); if(m){ syncCfg().clave=decodeURIComponent(m[1]); save(); history.replaceState(null,"",location.pathname); setTimeout(()=>toast(syncUrl()?"iPad conectado a la hoja compartida":"Clave guardada"),400); } })();
 drawChips(); refresh(); openFromHash(); syncPaint(); syncSoon(300);
 </script>
 </body>
